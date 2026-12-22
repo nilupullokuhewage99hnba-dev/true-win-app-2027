@@ -2,148 +2,374 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b3c91" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#072257" />
   <title>TRUE WIN APP — Team Prime 2027</title>
   <link id="pwaManifest" rel="manifest" />
   <link rel="apple-touch-icon" href="https://i.ibb.co/tP1p5Rwq/IMG-20261201-WA0000.jpg" />
   <style>
     :root {
-      --blue: #0b3c91; --blue-2: #1d63dc; --yellow: #facc15; --yellow-soft: #fef9c3;
-      --white: #ffffff; --bg: #f1f5f9; --text: #0f172a; --muted: #475569;
-      --border: #cbd5e1; --green: #15803d; --red: #b91c1c;
+      --navy: #072257;
+      --blue: #0b3c91;
+      --blue-bright: #1d63dc;
+      --yellow: #facc15;
+      --yellow-deep: #eab308;
+      --yellow-soft: #fef9c3;
+      --white: #ffffff;
+      --bg: #eef2f9;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --shadow-sm: 0 4px 14px rgba(7, 34, 87, 0.06);
+      --shadow-md: 0 12px 32px rgba(7, 34, 87, 0.12);
+      --shadow-lg: 0 24px 60px rgba(7, 34, 87, 0.22);
     }
-    * { box-sizing: border-box; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
+
+    * { box-sizing: border-box; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 84px; overflow-x: hidden; }
     .hidden { display: none !important; }
-    .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; background: linear-gradient(135deg, var(--blue) 0%, #1e3a8a 60%, #ca8a04 100%); }
-    .login-card { width: 100%; max-width: 420px; background: var(--white); border-radius: 20px; padding: 28px; box-shadow: 0 20px 50px rgba(0,0,0,.25); border-top: 6px solid var(--yellow); text-align: center; }
-    .logo-lg { width: 96px; height: 96px; object-fit: cover; border-radius: 20px; border: 3px solid var(--yellow); margin: 0 auto 12px; display: block; }
-    .field { text-align: left; margin-bottom: 12px; }
-    label { display: block; font-size: 12px; font-weight: 700; color: var(--blue); margin-bottom: 4px; }
-    input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); font-size: 14px; }
-    .btn { padding: 10px 14px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; font-size: 13px; }
-    .btn-primary { background: var(--blue); color: var(--white); width: 100%; }
-    .btn-yellow { background: var(--yellow); color: var(--text); }
-    .btn-wa { background: #16a34a; color: var(--white); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
-    header { background: var(--blue); color: var(--white); padding: 12px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 4px solid var(--yellow); position: sticky; top: 0; z-index: 20; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand img { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; border: 2px solid var(--yellow); }
-    .container { max-width: 1140px; margin: 16px auto; padding: 0 14px; }
-    .motivate { background: var(--yellow-soft); border-left: 6px solid var(--yellow); border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; font-weight: 600; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
-    @media (max-width: 760px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
-    .card { background: var(--white); border-radius: 14px; padding: 16px; border: 1px solid var(--border); margin-bottom: 14px; }
-    .kpi-val { font-size: 22px; font-weight: 800; color: var(--blue); }
-    .bar { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
-    .bar > div { height: 100%; background: linear-gradient(90deg, var(--blue-2), var(--yellow)); }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .tab { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--blue); background: var(--white); color: var(--blue); font-weight: 700; cursor: pointer; font-size: 13px; }
-    .tab.active { background: var(--blue); color: var(--yellow); }
+
+    /* Animations */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes floatY { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+    @keyframes pulseRing { 0% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.65); } 70% { box-shadow: 0 0 0 14px rgba(250, 204, 21, 0); } 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0); } }
+    @keyframes gradientFlow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .fade-in { animation: fadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* Login Screen */
+    .login-wrap {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+      background: linear-gradient(-45deg, #05163a, #0b3c91, #1d63dc, #a16207);
+      background-size: 400% 400%; animation: gradientFlow 12s ease infinite;
+      position: relative; overflow: hidden;
+    }
+    .login-wrap::before, .login-wrap::after {
+      content: ""; position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.35; pointer-events: none;
+    }
+    .login-wrap::before { width: 320px; height: 320px; background: var(--yellow); top: -80px; right: -80px; animation: floatY 7s ease-in-out infinite; }
+    .login-wrap::after { width: 280px; height: 280px; background: #38bdf8; bottom: -60px; left: -60px; animation: floatY 9s ease-in-out infinite reverse; }
+
+    .login-card {
+      position: relative; z-index: 2; width: 100%; max-width: 410px;
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(18px);
+      border-radius: 28px; padding: 34px 28px; box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255,255,255,0.6); border-top: 6px solid var(--yellow);
+      text-align: center; animation: fadeUp 0.55s ease;
+    }
+    .logo-lg {
+      width: 96px; height: 96px; object-fit: cover; border-radius: 24px;
+      border: 3px solid var(--yellow); margin: 0 auto 14px; display: block;
+      animation: floatY 4s ease-in-out infinite, pulseRing 2.8s infinite;
+    }
+    .field { text-align: left; margin-bottom: 14px; }
+    label { display: block; font-size: 11px; font-weight: 800; color: var(--blue); margin-bottom: 5px; letter-spacing: 0.5px; text-transform: uppercase; }
+    input, select, textarea {
+      width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--border);
+      font-size: 14px; background: #f8fafc; color: var(--text); transition: all 0.2s ease; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--blue-bright); background: #fff; box-shadow: 0 0 0 4px rgba(29, 99, 220, 0.14); }
+
+    .btn {
+      padding: 12px 16px; border-radius: 12px; border: none; font-weight: 800; cursor: pointer;
+      font-size: 13px; letter-spacing: 0.3px; transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary { background: linear-gradient(135deg, var(--blue), var(--blue-bright)); color: #fff; width: 100%; box-shadow: 0 8px 20px rgba(11, 60, 145, 0.28); }
+    .btn-primary:hover { box-shadow: 0 10px 24px rgba(11, 60, 145, 0.38); }
+    .btn-yellow { background: linear-gradient(135deg, #fde047, var(--yellow-deep)); color: var(--navy); box-shadow: 0 8px 20px rgba(234, 179, 8, 0.28); }
+    .btn-ghost { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28); backdrop-filter: blur(8px); }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      color: #fff; padding: 12px 16px; position: sticky; top: 0; z-index: 40;
+      border-bottom: 3px solid var(--yellow); box-shadow: 0 6px 24px rgba(7, 34, 87, 0.22);
+    }
+    .header-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand img { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; border: 2px solid var(--yellow); }
+    .header-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .leader-select {
+      width: auto; min-width: 185px; padding: 8px 12px; font-size: 12px; font-weight: 700;
+      border-radius: 10px; border: 2px solid var(--yellow); background: #fff; color: var(--navy);
+    }
+
+    /* Container & Banner */
+    .container { max-width: 1180px; margin: 16px auto; padding: 0 14px; }
+    .hero-banner {
+      background: linear-gradient(120deg, var(--blue), var(--blue-bright), #0ea5e9);
+      color: #fff; border-radius: 20px; padding: 18px 20px; margin-bottom: 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: var(--shadow-md); position: relative; overflow: hidden;
+    }
+    .hero-banner::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.14), transparent);
+      background-size: 200% 100%; animation: shimmer 4.5s infinite linear; pointer-events: none;
+    }
+    .viewing-chip {
+      background: var(--yellow); color: var(--navy); padding: 6px 12px; border-radius: 999px;
+      font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.4px;
+    }
+
+    /* Desktop Tabs */
+    .desktop-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab-btn {
+      padding: 10px 15px; border-radius: 999px; border: 1.5px solid var(--border);
+      background: #fff; color: var(--navy); font-weight: 700; font-size: 13px; cursor: pointer;
+      transition: all 0.2s ease; box-shadow: var(--shadow-sm);
+    }
+    .tab-btn:hover { transform: translateY(-2px); border-color: var(--blue-bright); }
+    .tab-btn.active { background: var(--blue); color: var(--yellow); border-color: var(--blue); box-shadow: 0 8px 18px rgba(11, 60, 145, 0.25); }
+
+    /* Mobile Bottom Nav */
+    .bottom-nav {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border); box-shadow: 0 -8px 24px rgba(7,34,87,0.1);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    }
+    .bnav-grid { display: flex; justify-content: space-around; }
+    .bnav-item {
+      background: none; border: none; color: var(--muted); font-size: 10px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 8px; cursor: pointer;
+    }
+    .bnav-item .ico { font-size: 18px; line-height: 1; transition: transform 0.2s; }
+    .bnav-item.active { color: var(--blue); }
+    .bnav-item.active .ico { transform: scale(1.18); }
+    @media (max-width: 780px) {
+      .desktop-tabs { display: none; }
+      .bottom-nav { display: block; }
+    }
+
+    /* Cards & Grids */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 920px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 660px) { .grid-2 { grid-template-columns: 1fr; } .grid-3 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--white); border-radius: 18px; padding: 18px;
+      border: 1px solid rgba(203, 213, 225, 0.7); box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease; margin-bottom: 14px;
+    }
+    .card:hover { box-shadow: var(--shadow-md); }
+    .kpi-card { position: relative; overflow: hidden; }
+    .kpi-card::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--blue), var(--yellow)); }
+    .kpi-label { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .kpi-val { font-size: 24px; font-weight: 900; color: var(--blue); margin: 6px 0; }
+    .bar { height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar > div { height: 100%; background: linear-gradient(90deg, var(--blue-bright), var(--yellow)); transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1); border-radius: 999px; }
+
+    /* Tables & Pills */
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 9px 8px; border-bottom: 1px solid #e2e8f0; text-align: left; }
-    th { background: #eff6ff; color: var(--blue); }
-    .pill { padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; border: none; cursor: pointer; }
-    .on { background: var(--green); color: #fff; }
-    .off { background: #e2e8f0; color: var(--text); }
+    th, td { padding: 11px 10px; border-bottom: 1px solid #eef2f6; text-align: left; white-space: nowrap; }
+    th { background: #f1f5f9; color: var(--navy); font-weight: 800; font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; }
+    tr.adv-row { cursor: pointer; transition: background 0.15s; }
+    tr.adv-row:hover { background: #eff6ff; }
+    .pill { padding: 6px 11px; border-radius: 999px; font-size: 11px; font-weight: 800; border: none; cursor: pointer; transition: transform 0.15s; }
+    .pill:active { transform: scale(0.95); }
+    .pill.on { background: var(--green); color: #fff; }
+    .pill.off { background: #e2e8f0; color: var(--navy); }
+    .badge-ok { background: var(--green-soft); color: var(--green); padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .badge-warn { background: var(--yellow-soft); color: #854d0e; padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .badge-bad { background: var(--red-soft); color: var(--red); padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+
+    /* Calendar */
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
-    .cal-day { border: 1px solid var(--border); border-radius: 10px; padding: 8px; min-height: 70px; background: #fff; font-size: 12px; }
-    .cal-day.blocked { background: #fee2e2; border-color: var(--red); }
-    .cal-day.booked { background: var(--yellow-soft); border-color: #ca8a04; }
-    .row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    @media (max-width: 680px) { .row-2 { grid-template-columns: 1fr; } }
-    .err { color: var(--red); font-size: 12px; font-weight: 700; margin-top: 6px; }
-    .ok { color: var(--green); font-size: 12px; font-weight: 700; margin-top: 6px; }
+    .cal-day { border: 1.5px solid var(--border); border-radius: 12px; padding: 8px 6px; min-height: 68px; background: #fff; font-size: 12px; transition: transform 0.15s; }
+    .cal-day:hover { transform: translateY(-2px); }
+    .cal-day.blocked { background: var(--red-soft); border-color: var(--red); }
+    .cal-day.booked { background: var(--yellow-soft); border-color: var(--yellow-deep); }
+
+    /* Floating WhatsApp */
+    .fab-wa {
+      position: fixed; right: 18px; bottom: 86px; z-index: 45;
+      width: 54px; height: 54px; border-radius: 50%; background: #16a34a; color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 24px;
+      text-decoration: none; box-shadow: 0 10px 24px rgba(22, 163, 74, 0.42);
+      animation: pulseRing 2.6s infinite;
+    }
+    @media (min-width: 781px) { .fab-wa { bottom: 24px; } }
+
+    /* Toast */
+    #toast {
+      position: fixed; top: 78px; right: 18px; z-index: 80; padding: 12px 18px;
+      border-radius: 12px; font-size: 13px; font-weight: 700; color: #fff;
+      box-shadow: var(--shadow-md); transform: translateX(140%); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #toast.show { transform: translateX(0); }
+    #toast.ok { background: var(--green); }
+    #toast.err { background: var(--red); }
+
+    /* Loader */
+    .spinner { width: 18px; height: 18px; border: 3px solid rgba(255,255,255,0.35); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; display: inline-block; }
   </style>
 </head>
 <body>
+  <div id="toast" class="ok"></div>
+
+  <!-- LOGIN VIEW -->
   <div id="loginView" class="login-wrap">
     <div class="login-card">
       <img class="logo-lg" src="https://i.ibb.co/tP1p5Rwq/IMG-20261201-WA0000.jpg" alt="TRUE WIN APP Logo" />
-      <h2 style="margin:0;color:var(--blue);">TRUE WIN APP</h2>
-      <p style="margin:4px 0 16px;font-size:12px;color:var(--muted);">Team Prime 2027 • Advisor & Leader Portal</p>
-      <div class="field"><label>Advisor / Leader ID</label><input id="loginId" placeholder="e.g. ADV01 or TL01" autocomplete="username" /></div>
-      <div class="field"><label>PIN</label><input id="loginPin" type="password" placeholder="Enter PIN" autocomplete="current-password" /></div>
-      <button id="loginBtn" class="btn btn-primary" onclick="doLogin()">Sign In</button>
-      <div id="loginErr" class="err"></div>
+      <h1 style="margin:0;color:var(--navy);font-size:24px;letter-spacing:-0.4px;">TRUE WIN APP</h1>
+      <p style="margin:4px 0 22px;font-size:12px;color:var(--muted);font-weight:600;">Team Prime 2027 • Advisor & Leader Command Center</p>
+      <div class="field"><label>Advisor / Leader ID</label><input id="loginId" placeholder="e.g. TL01 or ADV01" autocomplete="username" /></div>
+      <div class="field"><label>Security PIN</label><input id="loginPin" type="password" placeholder="••••" autocomplete="current-password" /></div>
+      <button id="loginBtn" class="btn btn-primary" onclick="doLogin()">Sign In to Dashboard</button>
+      <div id="loginErr" style="color:var(--red);font-size:12px;font-weight:700;margin-top:10px;"></div>
     </div>
   </div>
 
+  <!-- APP VIEW -->
   <div id="appView" class="hidden">
     <header>
-      <div class="brand">
-        <img src="https://i.ibb.co/tP1p5Rwq/IMG-20261201-WA0000.jpg" alt="Logo" />
-        <div>
-          <div style="font-weight:800;font-size:15px;">TRUE WIN APP <span style="color:var(--yellow);">2027</span></div>
-          <div id="userBadge" style="font-size:11px;opacity:.9;"></div>
+      <div class="header-inner">
+        <div class="brand">
+          <img src="https://i.ibb.co/tP1p5Rwq/IMG-20261201-WA0000.jpg" alt="Logo" />
+          <div>
+            <div style="font-weight:900;font-size:15px;letter-spacing:0.2px;">TRUE WIN APP <span style="color:var(--yellow);">2027</span></div>
+            <div id="userBadge" style="font-size:11px;opacity:0.9;"></div>
+          </div>
         </div>
-      </div>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-        <select id="leaderFilter" class="hidden" onchange="refreshAll()" style="width:auto;padding:6px 10px;font-size:12px;"></select>
-        <a class="btn btn-wa" href="https://wa.me/94712279963?text=Hello%20Leader%2C%20I%20need%20support%20on%20a%20client%20appointment." target="_blank" rel="noopener">💬 Help WhatsApp</a>
-        <button class="btn btn-yellow" onclick="logout()">Logout</button>
+        <div class="header-controls">
+          <select id="leaderFilter" class="leader-select hidden" onchange="onAdvisorSelect()"></select>
+          <button class="btn btn-ghost" onclick="refreshAll()" title="Refresh Data">🔄 Sync</button>
+          <button class="btn btn-yellow" onclick="logout()">Logout</button>
+        </div>
       </div>
     </header>
 
     <div class="container">
-      <div id="motivationBanner" class="motivate"></div>
-
-      <!-- Main Dashboard KPIs -->
-      <div class="grid-4">
-        <div class="card">
-          <div style="font-size:11px;color:var(--muted);font-weight:700;">DAILY LEADS (5) / FNA (3) / QUOTE (2)</div>
-          <div id="kpiDaily" class="kpi-val">0/5 • 0/3 • 0/2</div>
-          <div class="bar"><div id="barDaily" style="width:0%"></div></div>
+      <!-- Dynamic Hero Banner -->
+      <div class="hero-banner fade-in">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+            <span id="viewingBadge" class="viewing-chip">My Dashboard</span>
+            <span id="dateLabel" style="font-size:12px;opacity:0.9;font-weight:600;"></span>
+          </div>
+          <div id="motivationText" style="font-size:15px;font-weight:800;">Loading your daily target & commission progress...</div>
         </div>
-        <div class="card">
-          <div style="font-size:11px;color:var(--muted);font-weight:700;">MONTHLY TARGET (MIN 3 NOP / 75K FP)</div>
-          <div id="kpiMonthly" class="kpi-val">0 NOP • LKR 0</div>
-          <div id="kpiAllowance" style="font-size:12px;color:var(--blue);font-weight:700;margin-top:4px;">Allowance: LKR 0</div>
-        </div>
-        <div class="card">
-          <div style="font-size:11px;color:var(--muted);font-weight:700;">LIVE COMMISSION</div>
-          <div id="kpiComm" class="kpi-val" style="color:var(--green);">LKR 0</div>
-          <div style="font-size:11px;color:var(--muted);">Product-rule based</div>
-        </div>
-        <div class="card">
-          <div style="font-size:11px;color:var(--muted);font-weight:700;">LEADS STATUS</div>
-          <div id="kpiLeadsSplit" class="kpi-val" style="font-size:16px;">0 Called • 0 Quoted</div>
-          <div id="kpiPending" style="font-size:12px;color:var(--red);font-weight:700;margin-top:4px;">0 Pending</div>
+        <div style="text-align:right;">
+          <div style="font-size:11px;opacity:0.85;font-weight:700;">MONTHLY ALLOWANCE STATUS</div>
+          <div id="heroAllowance" style="font-size:19px;font-weight:900;color:var(--yellow);">LKR 0</div>
         </div>
       </div>
 
-      <!-- Options Tabs -->
-      <div class="tabs">
-        <button class="tab active" onclick="switchTab('dashboard', this)">Dashboard & Policy</button>
-        <button class="tab" onclick="switchTab('leads', this)">Leads (Called / Quoted)</button>
-        <button class="tab" onclick="switchTab('bookings', this)">Bookings & Calendar</button>
-        <button class="tab" onclick="switchTab('notices', this)">Notices</button>
-        <button id="leaderTab" class="tab hidden" onclick="switchTab('leader', this)">Leader & 25% ORC</button>
+      <!-- Desktop Tabs -->
+      <div class="desktop-tabs">
+        <button class="tab-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">📊 Dashboard</button>
+        <button class="tab-btn" data-tab="activity" onclick="switchTab('activity')">⚡ Daily 5/3/2</button>
+        <button class="tab-btn" data-tab="policy" onclick="switchTab('policy')">💰 Policy & Comm</button>
+        <button class="tab-btn" data-tab="leads" onclick="switchTab('leads')">📋 Leads & Quotes</button>
+        <button class="tab-btn" data-tab="bookings" onclick="switchTab('bookings')">📅 Bookings</button>
+        <button class="tab-btn" data-tab="notices" onclick="switchTab('notices')">📢 Notices</button>
+        <button id="leaderTabBtn" class="tab-btn hidden" data-tab="leader" onclick="switchTab('leader')">👑 Leader & 25% ORC</button>
       </div>
 
-      <div id="toast" class="ok" style="margin-bottom:8px;"></div>
+      <!-- TAB 1: DASHBOARD -->
+      <section id="tab-dashboard" class="fade-in">
+        <div class="grid-4">
+          <div class="card kpi-card">
+            <div class="kpi-label">Daily Leads (Target 5)</div>
+            <div id="kpiLeads" class="kpi-val">0 / 5</div>
+            <div class="bar"><div id="barLeads" style="width:0%"></div></div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-label">Daily FNA (Target 3)</div>
+            <div id="kpiFna" class="kpi-val">0 / 3</div>
+            <div class="bar"><div id="barFna" style="width:0%"></div></div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-label">Daily Quotations (Target 2)</div>
+            <div id="kpiQuotes" class="kpi-val">0 / 2</div>
+            <div class="bar"><div id="barQuotes" style="width:0%"></div></div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-label">Live Commission (Est.)</div>
+            <div id="kpiComm" class="kpi-val" style="color:var(--green);">LKR 0</div>
+            <div style="font-size:11px;color:var(--muted);font-weight:700;">Exact Product Rates</div>
+          </div>
+        </div>
 
-      <!-- TAB 1: DASHBOARD & POLICY -->
-      <div id="tab-dashboard" class="row-2">
-        <div class="card">
-          <h3 style="margin-top:0;color:var(--blue);">Log Daily Activity (5 / 3 / 2)</h3>
-          <div class="field"><label>Type</label>
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin:0 0 12px;color:var(--navy);font-size:16px;">🎯 Monthly Prime Standard (NOP 3 & FP 75,000)</h3>
+            <div style="margin-bottom:14px;">
+              <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px;">
+                <span>NOP Progress</span><span id="txtNop">0 / 3 Policies</span>
+              </div>
+              <div class="bar"><div id="barNop" style="width:0%"></div></div>
+            </div>
+            <div style="margin-bottom:14px;">
+              <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px;">
+                <span>First Premium (FP)</span><span id="txtFp">LKR 0 / 75,000</span>
+              </div>
+              <div class="bar"><div id="barFp" style="width:0%"></div></div>
+            </div>
+            <div id="targetBadge" class="badge-warn">Keep pushing to unlock LKR 15,000 Allowance!</div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 12px;color:var(--navy);font-size:16px;">📋 Leads Pipeline Summary</h3>
+            <div class="grid-3" style="margin-bottom:0;">
+              <div style="background:#f8fafc;padding:14px;border-radius:14px;text-align:center;">
+                <div style="font-size:24px;font-weight:900;color:var(--green);" id="sumCalled">0</div>
+                <div style="font-size:11px;font-weight:700;color:var(--muted);">CALLED</div>
+              </div>
+              <div style="background:#eff6ff;padding:14px;border-radius:14px;text-align:center;">
+                <div style="font-size:24px;font-weight:900;color:var(--blue);" id="sumQuoted">0</div>
+                <div style="font-size:11px;font-weight:700;color:var(--muted);">QUOTED</div>
+              </div>
+              <div style="background:#fef2f2;padding:14px;border-radius:14px;text-align:center;">
+                <div style="font-size:24px;font-weight:900;color:var(--red);" id="sumPending">0</div>
+                <div style="font-size:11px;font-weight:700;color:var(--muted);">PENDING</div>
+              </div>
+            </div>
+            <div style="margin-top:14px;display:flex;gap:8px;">
+              <button class="btn btn-primary" onclick="switchTab('activity')">+ Log 5/3/2 Activity</button>
+              <button class="btn btn-yellow" onclick="switchTab('policy')">+ Enter Policy</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: DAILY 5/3/2 -->
+      <section id="tab-activity" class="hidden fade-in">
+        <div class="card" style="max-width:600px;margin:0 auto;">
+          <h3 style="margin-top:0;color:var(--navy);">⚡ Log Daily Activity (5 Leads / 3 FNA / 2 Quotes)</h3>
+          <div class="field"><label>Activity Type</label>
             <select id="actType">
-              <option value="Lead">Lead</option>
-              <option value="FNA">FNA</option>
-              <option value="Quotation">Quotation</option>
+              <option value="Lead">Lead (New Visit / Prospect)</option>
+              <option value="FNA">FNA (Financial Needs Analysis)</option>
+              <option value="Quotation">Quotation Issued</option>
             </select>
           </div>
           <div class="field"><label>Client Name</label><input id="actClient" placeholder="Client full name" /></div>
-          <div class="field"><label>Phone</label><input id="actPhone" placeholder="07X..." /></div>
-          <div class="field"><label>Location</label><input id="actLocation" placeholder="Deniyaya / Kotapola" /></div>
-          <div class="field"><label>Notes</label><input id="actNotes" placeholder="Follow-up note" /></div>
-          <button class="btn btn-primary" onclick="submitActivity()">Save Activity & Update Target</button>
+          <div class="grid-2">
+            <div class="field"><label>Phone Number</label><input id="actPhone" placeholder="07X..." /></div>
+            <div class="field"><label>Location</label><input id="actLocation" placeholder="Deniyaya / Kotapola" /></div>
+          </div>
+          <div class="field"><label>Follow-up Notes</label><textarea id="actNotes" rows="2" placeholder="Optional note..."></textarea></div>
+          <button id="btnAct" class="btn btn-primary" onclick="submitActivity()">Save Activity & Update Target</button>
         </div>
+      </section>
 
-        <div class="card">
-          <h3 style="margin-top:0;color:var(--blue);">Enter Policy (Exact Product Commission)</h3>
-          <div class="field"><label>Client Name</label><input id="polClient" placeholder="Client name" /></div>
+      <!-- TAB 3: POLICY & LIVE COMMISSION -->
+      <section id="tab-policy" class="hidden fade-in">
+        <div class="card" style="max-width:640px;margin:0 auto;">
+          <h3 style="margin-top:0;color:var(--navy);">💰 Enter Policy (Exact Product Commission Engine)</h3>
+          <div class="field"><label>Client Name</label><input id="polClient" placeholder="Policyholder full name" /></div>
           <div class="field"><label>Product</label>
             <select id="polProduct" onchange="calcPreview()">
               <option value="Privileged Life">Privileged Life</option>
@@ -153,108 +379,142 @@
               <option value="FD / Single Premium">FD / Single Premium</option>
             </select>
           </div>
-          <div class="row-2">
-            <div class="field"><label>Pay Term (Yrs)</label><input id="polPayTerm" type="number" value="15" oninput="calcPreview()" /></div>
-            <div class="field"><label>Policy Term (Yrs)</label><input id="polTerm" type="number" value="20" oninput="calcPreview()" /></div>
+          <div class="grid-2">
+            <div class="field"><label>Paying Term (Years)</label><input id="polPayTerm" type="number" value="15" oninput="calcPreview()" /></div>
+            <div class="field"><label>Policy Term (Years)</label><input id="polTerm" type="number" value="20" oninput="calcPreview()" /></div>
           </div>
-          <div class="row-2">
-            <div class="field"><label>Frequency</label><select id="polFreq"><option value="FP">FP</option><option value="FYP_New">FYP_New</option><option value="FYP_Old">FYP_Old</option></select></div>
-            <div class="field"><label>Premium (LKR)</label><input id="polPremium" type="number" oninput="calcPreview()" placeholder="75000" /></div>
+          <div class="grid-2">
+            <div class="field"><label>Frequency</label><select id="polFreq"><option value="FP">FP (First Premium)</option><option value="FYP_New">FYP_New</option><option value="FYP_Old">FYP_Old</option></select></div>
+            <div class="field"><label>Premium Amount (LKR)</label><input id="polPremium" type="number" oninput="calcPreview()" placeholder="e.g. 75000" /></div>
           </div>
-          <div style="background:#eff6ff;padding:10px;border-radius:10px;margin-bottom:10px;font-weight:700;color:var(--blue);">
-            Rate: <span id="polRatePreview">30.0%</span> • Live Commission: <span id="polCommPreview">LKR 0</span>
+          <div style="background:linear-gradient(135deg,#eff6ff,#fef9c3);padding:16px;border-radius:14px;margin:14px 0;display:flex;justify-content:space-between;align-items:center;border:1.5px solid var(--yellow-deep);">
+            <div>
+              <div style="font-size:11px;font-weight:800;color:var(--navy);">MATCHED COMMISSION RATE</div>
+              <div id="polRatePreview" style="font-size:22px;font-weight:900;color:var(--blue);">30.0%</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:11px;font-weight:800;color:var(--navy);">ESTIMATED COMMISSION</div>
+              <div id="polCommPreview" style="font-size:24px;font-weight:900;color:var(--green);">LKR 0</div>
+            </div>
           </div>
-          <button class="btn btn-yellow" style="width:100%;" onclick="submitPolicy()">Save Policy & Sync Sheets</button>
+          <button id="btnPol" class="btn btn-yellow" style="width:100%;" onclick="submitPolicy()">Save Policy & Sync to Tracker Sheet</button>
         </div>
-      </div>
+      </section>
 
-      <!-- TAB 2: LEADS (CALLED / QUOTED / PENDING) -->
-      <div id="tab-leads" class="card hidden">
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <button class="pill on" onclick="setLeadFilter('ALL', this)">All Leads</button>
-          <button class="pill off" onclick="setLeadFilter('CALLED', this)">Called</button>
-          <button class="pill off" onclick="setLeadFilter('QUOTED', this)">Quotation Issued</button>
-          <button class="pill off" onclick="setLeadFilter('PENDING', this)">Pending</button>
+      <!-- TAB 4: LEADS -->
+      <section id="tab-leads" class="hidden fade-in">
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+            <h3 style="margin:0;color:var(--navy);">📋 Leads, Called & Quotation Issued</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <button class="pill on" onclick="setLeadFilter('ALL', this)">All</button>
+              <button class="pill off" onclick="setLeadFilter('CALLED', this)">Called</button>
+              <button class="pill off" onclick="setLeadFilter('QUOTED', this)">Quoted</button>
+              <button class="pill off" onclick="setLeadFilter('PENDING', this)">Pending</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead><tr><th>Advisor</th><th>Client</th><th>Phone</th><th>Called</th><th>Quotation Issued</th></tr></thead>
+              <tbody id="leadsTable"></tbody>
+            </table>
+          </div>
         </div>
-        <div style="overflow-x:auto;">
-          <table>
-            <thead><tr><th>Advisor</th><th>Client</th><th>Phone</th><th>Called</th><th>Quotation Issued</th></tr></thead>
-            <tbody id="leadsTable"></tbody>
-          </table>
-        </div>
-      </div>
+      </section>
 
-      <!-- TAB 3: BOOKINGS & CALENDAR -->
-      <div id="tab-bookings" class="card hidden">
-        <div class="row-2">
-          <div>
-            <h3 style="margin-top:0;color:var(--blue);">Book Leader Support</h3>
+      <!-- TAB 5: BOOKINGS & CALENDAR -->
+      <section id="tab-bookings" class="hidden fade-in">
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-top:0;color:var(--navy);">📅 Book Leader Support</h3>
             <div class="field"><label>Date</label><input id="bookDate" type="date" /></div>
             <div class="field"><label>Time Slot</label>
               <select id="bookSlot"><option>09:00-10:30</option><option>11:00-12:30</option><option>14:00-15:30</option><option>16:00-17:30</option></select>
             </div>
-            <div class="field"><label>Client / Meeting Note</label><input id="bookClient" placeholder="Client name" /></div>
-            <button class="btn btn-primary" onclick="submitBooking()">Book Leader & Add Calendar Reminder</button>
+            <div class="field"><label>Client Name / Meeting Note</label><input id="bookClient" placeholder="Client name" /></div>
+            <button class="btn btn-primary" onclick="submitBooking()">Book Leader & Add Phone Reminder (.ics)</button>
           </div>
-          <div>
-            <h3 style="margin-top:0;color:var(--blue);">Month Calendar</h3>
+          <div class="card">
+            <h3 style="margin-top:0;color:var(--navy);">🗓 Month Availability Calendar</h3>
             <div id="monthCal" class="cal-grid"></div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- TAB 4: NOTICES -->
-      <div id="tab-notices" class="card hidden">
-        <h3 style="margin-top:0;color:var(--blue);">Leader Announcements</h3>
-        <div id="noticeList"></div>
-      </div>
+      <!-- TAB 6: NOTICES -->
+      <section id="tab-notices" class="hidden fade-in">
+        <div class="card">
+          <h3 style="margin-top:0;color:var(--navy);">📢 Team Notices & Announcements</h3>
+          <div id="noticeList"></div>
+        </div>
+      </section>
 
-      <!-- TAB 5: LEADER & 25% ORC -->
-      <div id="tab-leader" class="card hidden">
-        <div class="grid-4" style="margin-bottom:16px;">
-          <div class="card" style="background:#eff6ff;">
-            <div style="font-size:11px;font-weight:700;color:var(--blue);">LEADER PERSONAL COMM</div>
+      <!-- TAB 7: LEADER & 25% ORC -->
+      <section id="tab-leader" class="hidden fade-in">
+        <div class="grid-4">
+          <div class="card kpi-card" style="background:#eff6ff;">
+            <div class="kpi-label" style="color:var(--blue);">Leader Personal Comm</div>
             <div id="orcPersonal" class="kpi-val">LKR 0</div>
           </div>
-          <div class="card" style="background:#fef9c3;">
-            <div style="font-size:11px;font-weight:700;color:#854d0e;">PRIVATE 25% ORC</div>
+          <div class="card kpi-card" style="background:#fef9c3;">
+            <div class="kpi-label" style="color:#854d0e;">Private 25% ORC</div>
             <div id="orc25" class="kpi-val" style="color:#854d0e;">LKR 0</div>
           </div>
-          <div class="card" style="background:#f0fdf4;">
-            <div style="font-size:11px;font-weight:700;color:var(--green);">LEADER TOTAL EARNINGS</div>
+          <div class="card kpi-card" style="background:#f0fdf4;">
+            <div class="kpi-label" style="color:var(--green);">Total Earnings (+Allow.)</div>
             <div id="orcTotal" class="kpi-val" style="color:var(--green);">LKR 0</div>
           </div>
-          <div class="card">
-            <div style="font-size:11px;font-weight:700;color:var(--muted);">ADVISOR COMM POOL</div>
+          <div class="card kpi-card">
+            <div class="kpi-label">Advisors Comm Pool</div>
             <div id="orcPool" class="kpi-val">LKR 0</div>
           </div>
         </div>
 
-        <h3 style="color:var(--blue);">Team Advisors Live Monitor</h3>
-        <div style="overflow-x:auto;margin-bottom:16px;">
-          <table>
-            <thead><tr><th>Advisor</th><th>Role</th><th>Today L/F/Q</th><th>NOP</th><th>FP (LKR)</th><th>Commission</th></tr></thead>
-            <tbody id="teamTable"></tbody>
-          </table>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <h3 style="margin:0;color:var(--navy);">👥 Team Advisors Live Performance</h3>
+            <span style="font-size:12px;color:var(--muted);font-weight:700;">Tap any advisor row to open their full dashboard</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead><tr><th>Advisor</th><th>Role</th><th>Today L/F/Q</th><th>NOP</th><th>FP (LKR)</th><th>Commission</th></tr></thead>
+              <tbody id="teamTable"></tbody>
+            </table>
+          </div>
         </div>
 
-        <div class="row-2">
-          <div>
-            <h3 style="color:var(--blue);">Block Full Day / Slot</h3>
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-top:0;color:var(--navy);">🚫 Block Date / Slot</h3>
             <div class="field"><label>Date</label><input id="blockDate" type="date" /></div>
             <div class="field"><label>Mode</label><select id="blockMode"><option value="FULL">Full Day Block</option><option value="SLOT">Time Slot Block</option></select></div>
-            <div class="field"><label>Reason</label><input id="blockReason" placeholder="Meeting / Field block" /></div>
-            <button class="btn btn-yellow" onclick="submitBlock()">Block Calendar</button>
+            <div class="field"><label>Reason</label><input id="blockReason" placeholder="Branch meeting / Field visit" /></div>
+            <button class="btn btn-yellow" style="width:100%;" onclick="submitBlock()">Block Calendar</button>
           </div>
-          <div>
-            <h3 style="color:var(--blue);">Post Announcement</h3>
-            <div class="field"><label>Title</label><input id="annTitle" placeholder="Notice title" /></div>
-            <div class="field"><label>Message</label><textarea id="annMsg" rows="3" placeholder="Message for team..."></textarea></div>
+          <div class="card">
+            <h3 style="margin-top:0;color:var(--navy);">📣 Post Team Announcement</h3>
+            <div class="field"><label>Title</label><input id="annTitle" placeholder="Campaign / Target push" /></div>
+            <div class="field"><label>Message</label><textarea id="annMsg" rows="3" placeholder="Message for advisors..."></textarea></div>
             <button class="btn btn-primary" onclick="submitAnnouncement()">Publish Notice</button>
           </div>
         </div>
-      </div>
+      </section>
     </div>
+
+    <!-- Floating WhatsApp Help -->
+    <a class="fab-wa" href="https://wa.me/94712279963?text=Hello%20Leader%2C%20I%20need%20support%20on%20a%20client%20appointment." target="_blank" rel="noopener" title="WhatsApp Leader Support">💬</a>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav">
+      <div class="bnav-grid">
+        <button class="bnav-item active" data-tab="dashboard" onclick="switchTab('dashboard')"><span class="ico">📊</span>Home</button>
+        <button class="bnav-item" data-tab="activity" onclick="switchTab('activity')"><span class="ico">⚡</span>5/3/2</button>
+        <button class="bnav-item" data-tab="policy" onclick="switchTab('policy')"><span class="ico">💰</span>Policy</button>
+        <button class="bnav-item" data-tab="leads" onclick="switchTab('leads')"><span class="ico">📋</span>Leads</button>
+        <button class="bnav-item" data-tab="bookings" onclick="switchTab('bookings')"><span class="ico">📅</span>Book</button>
+        <button id="leaderBnavBtn" class="bnav-item hidden" data-tab="leader" onclick="switchTab('leader')"><span class="ico">👑</span>Leader</button>
+      </div>
+    </nav>
   </div>
 
   <script>
@@ -265,15 +525,16 @@
     (function setupManifest() {
       const manifest = {
         name: "TRUE WIN APP", short_name: "TRUE WIN", start_url: ".", display: "standalone",
-        background_color: "#0b3c91", theme_color: "#0b3c91",
+        background_color: "#072257", theme_color: "#072257",
         icons: [{ src: LOGO_URL, sizes: "192x192", type: "image/jpeg" }, { src: LOGO_URL, sizes: "512x512", type: "image/jpeg" }]
       };
       document.getElementById("pwaManifest").href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/json" }));
     })();
 
     let session = null;
-    let state = { leads: [], bookings: [], announcements: [], rules: [], teamBreakdown: [], leaderSummary: null };
+    let state = { advisors: [], leads: [], bookings: [], announcements: [], rules: [], teamBreakdown: [], leaderSummary: null };
     let leadFilter = "ALL";
+    let viewingAdvisorId = "";
 
     function escapeHtml(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
     function escapeJs(s) { return String(s || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'"); }
@@ -285,80 +546,143 @@
 
     function showToast(msg, isErr) {
       const el = document.getElementById("toast");
-      el.textContent = msg; el.className = isErr ? "err" : "ok";
-      setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, 3500);
+      el.textContent = msg; el.className = (isErr ? "err" : "ok") + " show";
+      setTimeout(() => { el.classList.remove("show"); }, 3400);
     }
 
     async function doLogin() {
       const advisorId = document.getElementById("loginId").value.trim();
       const pin = document.getElementById("loginPin").value.trim();
+      const btn = document.getElementById("loginBtn");
       const errEl = document.getElementById("loginErr");
       errEl.textContent = "";
+      if (!advisorId || !pin) { errEl.textContent = "Please enter your ID and PIN."; return; }
+      btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Signing in...';
       try {
         const res = await api({ action: "login", advisorId, pin });
-        if (!res.success) { errEl.textContent = res.message || "Login failed"; return; }
+        if (!res.success) { errEl.textContent = res.message || "Invalid ID or PIN"; return; }
         session = res.user;
+        viewingAdvisorId = session.advisorId;
         localStorage.setItem(SESSION_KEY, JSON.stringify(session));
         enterApp();
       } catch (e) { errEl.textContent = e.message; }
+      finally { btn.disabled = false; btn.textContent = "Sign In to Dashboard"; }
     }
 
-    function logout() { localStorage.removeItem(SESSION_KEY); session = null; document.getElementById("appView").classList.add("hidden"); document.getElementById("loginView").classList.remove("hidden"); }
+    function logout() {
+      localStorage.removeItem(SESSION_KEY); session = null;
+      document.getElementById("appView").classList.add("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
+    }
 
     function enterApp() {
       document.getElementById("loginView").classList.add("hidden");
       document.getElementById("appView").classList.remove("hidden");
       document.getElementById("userBadge").textContent = `${session.name} (${session.advisorId}) • ${session.role}`;
-      document.getElementById("leaderTab").classList.toggle("hidden", !session.isLeader);
+      document.getElementById("dateLabel").textContent = new Date().toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+      document.getElementById("leaderTabBtn").classList.toggle("hidden", !session.isLeader);
+      document.getElementById("leaderBnavBtn").classList.toggle("hidden", !session.isLeader);
       document.getElementById("leaderFilter").classList.toggle("hidden", !session.isLeader);
       refreshAll();
     }
 
-    async function refreshAll() {
+    function onAdvisorSelect() {
       const sel = document.getElementById("leaderFilter");
-      const selectedAdvisorId = session.isLeader ? (sel.value || "ALL") : session.advisorId;
-      const res = await api({ action: "bootstrap", requesterId: session.advisorId, role: session.role, selectedAdvisorId });
-      if (!res.success) { showToast(res.message || "Sync failed", true); return; }
-      state = res;
-
-      if (session.isLeader && sel.options.length <= 1) {
-        sel.innerHTML = '<option value="ALL">All Team Advisors</option>';
-        (res.advisors || []).forEach(a => { const o = document.createElement("option"); o.value = a.id; o.textContent = `${a.name} (${a.id})`; sel.appendChild(o); });
-        sel.value = selectedAdvisorId;
-      }
-
-      const d = res.daily || { leads: 0, fna: 0, quotations: 0 };
-      document.getElementById("kpiDaily").textContent = `${d.leads}/5 • ${d.fna}/3 • ${d.quotations}/2`;
-      const pct = Math.min(100, Math.round(((Math.min(d.leads,5)/5 + Math.min(d.fna,3)/3 + Math.min(d.quotations,2)/2) / 3) * 100));
-      document.getElementById("barDaily").style.width = pct + "%";
-
-      const m = res.monthly || { nop: 0, fp: 0, commission: 0, allowance: 0 };
-      document.getElementById("kpiMonthly").textContent = `${m.nop} NOP • LKR ${Number(m.fp).toLocaleString()}`;
-      document.getElementById("kpiAllowance").textContent = `Allowance: LKR ${Number(m.allowance).toLocaleString()}`;
-      document.getElementById("kpiComm").textContent = `LKR ${Number(m.commission).toLocaleString()}`;
-
-      const leads = res.leads || [];
-      const called = leads.filter(l => l.called).length;
-      const quoted = leads.filter(l => l.quoted).length;
-      const pending = leads.filter(l => !l.called).length;
-      document.getElementById("kpiLeadsSplit").textContent = `${called} Called • ${quoted} Quoted`;
-      document.getElementById("kpiPending").textContent = `${pending} Pending`;
-
-      document.getElementById("motivationBanner").textContent = (m.nop < 3 || m.fp < 75000)
-        ? "⚡ Daily Push: Minimum target is 3 NOP & LKR 75,000 FP (unlocks LKR 15,000 allowance). Close a policy today!"
-        : "🏆 Prime Standard Unlocked! Keep going for higher rank & commission.";
-
-      calcPreview();
-      renderLeads();
-      renderCalendar();
-      renderNotices();
-      renderLeader();
+      viewingAdvisorId = sel.value || session.advisorId;
+      refreshAll();
+      if (viewingAdvisorId !== "ALL") switchTab("dashboard");
     }
 
-    function switchTab(name, btn) {
-      ["dashboard", "leads", "bookings", "notices", "leader"].forEach(t => document.getElementById("tab-" + t).classList.toggle("hidden", t !== name));
-      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
+    function inspectAdvisor(advId) {
+      document.getElementById("leaderFilter").value = advId;
+      viewingAdvisorId = advId;
+      refreshAll();
+      switchTab("dashboard");
+      showToast("Switched to " + advId + " dashboard");
+    }
+
+    async function refreshAll() {
+      const sel = document.getElementById("leaderFilter");
+      const targetId = session.isLeader ? (viewingAdvisorId || "ALL") : session.advisorId;
+      try {
+        const res = await api({ action: "bootstrap", requesterId: session.advisorId, role: session.role, selectedAdvisorId: targetId });
+        if (!res.success) { showToast(res.message || "Sync failed", true); return; }
+        state = res;
+
+        if (session.isLeader && sel.options.length === 0) {
+          sel.innerHTML = '<option value="ALL">👥 All Team (Overview)</option>';
+          (res.advisors || []).forEach(a => {
+            const o = document.createElement("option");
+            o.value = a.id; o.textContent = `${a.name} (${a.id})`;
+            sel.appendChild(o);
+          });
+          sel.value = targetId;
+        }
+
+        // Update Viewing Badge
+        const foundAdv = (res.advisors || []).find(a => a.id === targetId);
+        const badge = document.getElementById("viewingBadge");
+        if (session.isLeader && targetId === "ALL") badge.textContent = "Team Overview";
+        else if (foundAdv) badge.textContent = `Viewing: ${foundAdv.name}`;
+        else badge.textContent = "My Dashboard";
+
+        // Daily 5 / 3 / 2 (if Leader selected an advisor from teamBreakdown, show exact advisor daily stats)
+        const tb = (res.teamBreakdown || []).find(t => t.advisorId === targetId);
+        const d = tb
+          ? { leads: tb.leadsToday, fna: tb.fnaToday, quotations: tb.quotesToday }
+          : (res.daily || { leads: 0, fna: 0, quotations: 0 });
+
+        document.getElementById("kpiLeads").textContent = `${d.leads} / 5`;
+        document.getElementById("barLeads").style.width = Math.min(100, Math.round((d.leads / 5) * 100)) + "%";
+        document.getElementById("kpiFna").textContent = `${d.fna} / 3`;
+        document.getElementById("barFna").style.width = Math.min(100, Math.round((d.fna / 3) * 100)) + "%";
+        document.getElementById("kpiQuotes").textContent = `${d.quotations} / 2`;
+        document.getElementById("barQuotes").style.width = Math.min(100, Math.round((d.quotations / 2) * 100)) + "%";
+
+        // Monthly NOP / FP / Commission (advisor-specific when selected)
+        const m = tb
+          ? { nop: tb.nop, fp: tb.fp, commission: tb.commission, allowance: (tb.nop >= 3 && tb.fp >= 75000) ? 15000 : 0 }
+          : (res.monthly || { nop: 0, fp: 0, commission: 0, allowance: 0 });
+
+        document.getElementById("kpiComm").textContent = `LKR ${Number(m.commission).toLocaleString()}`;
+        document.getElementById("heroAllowance").textContent = `LKR ${Number(m.allowance).toLocaleString()}`;
+        document.getElementById("txtNop").textContent = `${m.nop} / 3 Policies`;
+        document.getElementById("barNop").style.width = Math.min(100, Math.round((m.nop / 3) * 100)) + "%";
+        document.getElementById("txtFp").textContent = `LKR ${Number(m.fp).toLocaleString()} / 75,000`;
+        document.getElementById("barFp").style.width = Math.min(100, Math.round((m.fp / 75000) * 100)) + "%";
+
+        const tbEl = document.getElementById("targetBadge");
+        if (m.nop >= 3 && m.fp >= 75000) {
+          tbEl.className = "badge-ok"; tbEl.textContent = "✅ Prime Standard Unlocked — LKR 15,000 Allowance!";
+          document.getElementById("motivationText").textContent = "🏆 Target Unlocked! Keep momentum going for MDRT & higher rank!";
+        } else {
+          tbEl.className = "badge-warn"; tbEl.textContent = "⏳ Complete 3 NOP & LKR 75,000 FP to unlock Allowance";
+          document.getElementById("motivationText").textContent = "⚡ Daily Push: Complete 5 Leads, 3 FNA & 2 Quotes today to boost your commission!";
+        }
+
+        // Leads Summary
+        const leads = res.leads || [];
+        document.getElementById("sumCalled").textContent = leads.filter(l => l.called).length;
+        document.getElementById("sumQuoted").textContent = leads.filter(l => l.quoted).length;
+        document.getElementById("sumPending").textContent = leads.filter(l => !l.called).length;
+
+        calcPreview();
+        renderLeads();
+        renderCalendar();
+        renderNotices();
+        renderLeader();
+      } catch (e) { showToast("Sync error: " + e.message, true); }
+    }
+
+    function switchTab(name) {
+      ["dashboard", "activity", "policy", "leads", "bookings", "notices", "leader"].forEach(t => {
+        const sec = document.getElementById("tab-" + t);
+        if (sec) sec.classList.toggle("hidden", t !== name);
+      });
+      document.querySelectorAll(".tab-btn, .bnav-item").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-tab") === name);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function getClientRate() {
@@ -369,8 +693,8 @@
       const rules = state.rules || [];
       const match = rules.find(r => r.product === prod && pay >= r.payMin && pay <= r.payMax && pol >= r.polMin && pol <= r.polMax && prem >= r.premMin && prem <= r.premMax && r.year === 1);
       if (match) return match.rate;
-      const fallbackMap = { "Privileged Life": 0.20, "Privileged Fast": 0.10, "Privileged Protect": 0.20, "Privileged Legacy": 0.18, "FD / Single Premium": 0.05 };
-      return fallbackMap[prod] || 0.20;
+      const fb = { "Privileged Life": 0.20, "Privileged Fast": 0.10, "Privileged Protect": 0.20, "Privileged Legacy": 0.18, "FD / Single Premium": 0.05 };
+      return fb[prod] || 0.20;
     }
 
     function calcPreview() {
@@ -383,6 +707,7 @@
     async function submitActivity() {
       const clientName = document.getElementById("actClient").value.trim();
       if (!clientName) { showToast("Enter client name", true); return; }
+      const btn = document.getElementById("btnAct"); btn.disabled = true;
       const res = await api({
         action: "logActivity", advisorId: session.advisorId,
         type: document.getElementById("actType").value, clientName,
@@ -390,13 +715,18 @@
         location: document.getElementById("actLocation").value.trim(),
         notes: document.getElementById("actNotes").value.trim()
       });
-      if (res.success) { showToast("Activity saved!"); refreshAll(); }
+      btn.disabled = false;
+      if (res.success) {
+        document.getElementById("actClient").value = ""; document.getElementById("actPhone").value = "";
+        showToast("Activity saved & synced!"); refreshAll(); switchTab("dashboard");
+      } else showToast(res.message || "Error", true);
     }
 
     async function submitPolicy() {
       const clientName = document.getElementById("polClient").value.trim();
       const premium = Number(document.getElementById("polPremium").value || 0);
       if (!clientName || premium <= 0) { showToast("Enter client & premium", true); return; }
+      const btn = document.getElementById("btnPol"); btn.disabled = true;
       const res = await api({
         action: "logPolicy", advisorId: session.advisorId, clientName,
         product: document.getElementById("polProduct").value,
@@ -404,7 +734,12 @@
         policyTerm: Number(document.getElementById("polTerm").value || 20),
         freq: document.getElementById("polFreq").value, premium
       });
-      if (res.success) { showToast(`Saved! Commission: LKR ${Number(res.commission).toLocaleString()}`); refreshAll(); }
+      btn.disabled = false;
+      if (res.success) {
+        document.getElementById("polClient").value = ""; document.getElementById("polPremium").value = "";
+        calcPreview(); showToast(`Saved! Comm: LKR ${Number(res.commission).toLocaleString()}`);
+        refreshAll(); switchTab("dashboard");
+      } else showToast(res.message || "Error", true);
     }
 
     function setLeadFilter(f, btn) {
@@ -421,13 +756,13 @@
       if (leadFilter === "PENDING") rows = rows.filter(r => !r.called);
       document.getElementById("leadsTable").innerHTML = rows.map(r => `
         <tr>
-          <td>${escapeHtml(r.advisorName || r.advisorId)}</td>
-          <td><strong>${escapeHtml(r.clientName)}</strong></td>
+          <td><strong>${escapeHtml(r.advisorName || r.advisorId)}</strong></td>
+          <td>${escapeHtml(r.clientName)}</td>
           <td>${escapeHtml(r.phone || "-")}</td>
           <td><button class="pill ${r.called ? "on" : "off"}" onclick="toggleLead('${escapeJs(r.advisorId)}','${escapeJs(r.clientName)}','${escapeJs(r.phone)}','Called',${!r.called})">${r.called ? "✅ Called" : "Mark Call"}</button></td>
           <td><button class="pill ${r.quoted ? "on" : "off"}" onclick="toggleLead('${escapeJs(r.advisorId)}','${escapeJs(r.clientName)}','${escapeJs(r.phone)}','Quoted',${!r.quoted})">${r.quoted ? "✅ Quoted" : "Mark Quote"}</button></td>
         </tr>
-      `).join("") || '<tr><td colspan="5">No leads found</td></tr>';
+      `).join("") || '<tr><td colspan="5" style="text-align:center;color:var(--muted);">No leads found</td></tr>';
     }
 
     async function toggleLead(advisorId, clientName, phone, field, value) {
@@ -439,13 +774,14 @@
       const date = document.getElementById("bookDate").value;
       const slot = document.getElementById("bookSlot").value;
       const clientName = document.getElementById("bookClient").value.trim();
+      if (!date) { showToast("Select a date", true); return; }
       const res = await api({ action: "createBooking", date, slot, advisorId: session.advisorId, clientName });
       if (!res.success) { showToast(res.message, true); return; }
       const ics = ["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT","SUMMARY:TRUE WIN Leader Support (" + clientName + ")","DTSTART:" + date.replace(/-/g,"") + "T090000","DESCRIPTION:Slot " + slot,"END:VEVENT","END:VCALENDAR"].join("\r\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
       a.download = "leader-booking.ics"; a.click();
-      showToast("Booked & reminder downloaded!"); refreshAll();
+      showToast("Booked & reminder saved!"); refreshAll();
     }
 
     function renderCalendar() {
@@ -458,15 +794,18 @@
         const ds = prefix + String(d).padStart(2,"0");
         const dayB = (state.bookings || []).filter(b => b.date === ds);
         const blocked = dayB.some(b => String(b.status).indexOf("BLOCKED") === 0);
-        html += `<div class="cal-day ${blocked ? "blocked" : (dayB.length ? "booked" : "")}"><strong>${d}</strong><div style="font-size:10px;margin-top:4px;">${blocked ? "BLOCKED" : (dayB.length ? dayB.length + " booked" : "")}</div></div>`;
+        html += `<div class="cal-day ${blocked ? "blocked" : (dayB.length ? "booked" : "")}"><strong>${d}</strong><div style="font-size:10px;font-weight:700;margin-top:4px;color:${blocked ? 'var(--red)' : 'var(--blue)'};">${blocked ? "BLOCKED" : (dayB.length ? dayB.length + " Booked" : "")}</div></div>`;
       }
       el.innerHTML = html;
     }
 
     function renderNotices() {
       document.getElementById("noticeList").innerHTML = (state.announcements || []).map(a => `
-        <div style="border-bottom:1px solid #e2e8f0;padding:10px 0;"><strong>${escapeHtml(a.title)}</strong> <span style="font-size:11px;color:var(--muted);">(${escapeHtml(a.date)})</span><p style="margin:4px 0 0;font-size:13px;">${escapeHtml(a.message)}</p></div>
-      `).join("") || "No notices yet.";
+        <div style="padding:12px;border-radius:12px;background:#f8fafc;border-left:4px solid var(--blue);margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;"><strong>${escapeHtml(a.title)}</strong><span style="font-size:11px;color:var(--muted);">${escapeHtml(a.date)}</span></div>
+          <p style="margin:6px 0 0;font-size:13px;color:var(--text);">${escapeHtml(a.message)}</p>
+        </div>
+      `).join("") || '<p style="color:var(--muted);">No notices yet.</p>';
     }
 
     function renderLeader() {
@@ -478,30 +817,42 @@
       document.getElementById("orcPool").textContent = "LKR " + Number(s.advisorPoolComm).toLocaleString();
 
       document.getElementById("teamTable").innerHTML = (state.teamBreakdown || []).map(t => `
-        <tr>
-          <td><strong>${escapeHtml(t.name)}</strong></td>
+        <tr class="adv-row" onclick="inspectAdvisor('${escapeJs(t.advisorId)}')">
+          <td><strong>${escapeHtml(t.name)}</strong> <span style="font-size:11px;color:var(--blue-bright);">↗ View</span></td>
           <td>${escapeHtml(t.role)}</td>
-          <td>${t.leadsToday}/${t.fnaToday}/${t.quotesToday}</td>
-          <td>${t.nop}</td>
+          <td>${t.leadsToday} / ${t.fnaToday} / ${t.quotesToday}</td>
+          <td><strong>${t.nop}</strong></td>
           <td>${Number(t.fp).toLocaleString()}</td>
-          <td><strong>LKR ${Number(t.commission).toLocaleString()}</strong></td>
+          <td style="color:var(--green);font-weight:800;">LKR ${Number(t.commission).toLocaleString()}</td>
         </tr>
       `).join("");
     }
 
     async function submitBlock() {
-      const res = await api({ action: "blockLeaderDate", requesterId: session.advisorId, role: session.role, date: document.getElementById("blockDate").value, fullDay: document.getElementById("blockMode").value === "FULL", reason: document.getElementById("blockReason").value.trim() });
+      const date = document.getElementById("blockDate").value;
+      if (!date) { showToast("Select a date", true); return; }
+      const res = await api({ action: "blockLeaderDate", requesterId: session.advisorId, role: session.role, date, fullDay: document.getElementById("blockMode").value === "FULL", reason: document.getElementById("blockReason").value.trim() });
       showToast(res.success ? "Calendar blocked!" : res.message, !res.success); refreshAll();
     }
 
     async function submitAnnouncement() {
-      const res = await api({ action: "postAnnouncement", requesterId: session.advisorId, role: session.role, title: document.getElementById("annTitle").value.trim(), message: document.getElementById("annMsg").value.trim() });
-      showToast(res.success ? "Notice published!" : res.message, !res.success); refreshAll();
+      const title = document.getElementById("annTitle").value.trim();
+      const message = document.getElementById("annMsg").value.trim();
+      if (!title || !message) { showToast("Enter title & message", true); return; }
+      const res = await api({ action: "postAnnouncement", requesterId: session.advisorId, role: session.role, title, message });
+      showToast(res.success ? "Notice published!" : res.message, !res.success);
+      document.getElementById("annTitle").value = ""; document.getElementById("annMsg").value = "";
+      refreshAll();
     }
 
     (function init() {
       const saved = localStorage.getItem(SESSION_KEY);
-      if (saved) { try { session = JSON.parse(saved); if (session && session.advisorId) enterApp(); } catch (e) {} }
+      if (saved) {
+        try {
+          session = JSON.parse(saved);
+          if (session && session.advisorId) { viewingAdvisorId = session.advisorId; enterApp(); }
+        } catch (e) {}
+      }
     })();
   </script>
 </body>
