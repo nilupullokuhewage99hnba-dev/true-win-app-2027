@@ -23,7 +23,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
 
-    /* Animated Splash Screen */
+    /* Splash */
     #splash {
       position: fixed; inset: 0; z-index: 9999;
       background: linear-gradient(145deg, var(--blue-deep), var(--blue));
@@ -46,12 +46,12 @@
     .splash-sub { color: var(--yellow); font-size: 13px; margin-top: 4px; font-weight: 600; }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 14px; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 14px 14px 92px; }
 
-    /* Login Screen */
+    /* Login */
     .login-bg {
       min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 18px;
       background: linear-gradient(155deg, var(--blue-deep) 0%, var(--blue) 58%, #1e40af 100%);
@@ -59,7 +59,7 @@
     .login-card {
       width: 100%; max-width: 420px; background: var(--white); border-radius: 22px;
       padding: 28px 24px; box-shadow: 0 24px 60px rgba(7, 35, 87, 0.45);
-      border-top: 6px solid var(--yellow); animation: fadeUp 0.55s ease;
+      border-top: 6px solid var(--yellow); animation: fadeUp 0.5s ease;
     }
     .login-logo {
       width: 88px; height: 88px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 12px;
@@ -69,16 +69,12 @@
     /* Header */
     .hero {
       background: linear-gradient(135deg, var(--blue-deep), var(--blue));
-      color: var(--white); border-radius: 18px; padding: 16px 18px; margin-bottom: 14px;
+      color: var(--white); border-radius: 18px; padding: 15px 18px; margin-bottom: 14px;
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
       border-bottom: 4px solid var(--yellow); box-shadow: 0 10px 26px rgba(11, 60, 145, 0.25);
-      animation: fadeUp 0.4s ease;
     }
     .hero-brand { display: flex; align-items: center; gap: 12px; }
-    .hero-logo {
-      width: 52px; height: 52px; border-radius: 50%; object-fit: cover;
-      border: 2.5px solid var(--yellow);
-    }
+    .hero-logo { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2.5px solid var(--yellow); }
     .badge {
       display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 10px;
       border-radius: 99px; background: var(--yellow); color: var(--blue-deep); margin-left: 6px;
@@ -87,7 +83,7 @@
     .card {
       background: var(--white); border: 1px solid var(--border); border-radius: 16px;
       padding: 18px; margin-bottom: 14px; box-shadow: 0 6px 20px rgba(11, 60, 145, 0.06);
-      animation: fadeUp 0.4s ease;
+      animation: fadeUp 0.35s ease;
     }
     h2, h3 { color: var(--blue-deep); margin-bottom: 10px; font-weight: 800; }
     .hero h2, .hero h3 { color: var(--white); margin: 0; }
@@ -97,7 +93,7 @@
     label { display: block; font-size: 12px; font-weight: 700; color: var(--blue-deep); margin-bottom: 5px; }
     input, select, textarea {
       width: 100%; padding: 11px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1;
-      background: #f8fafc; color: var(--text); font-size: 14px; transition: 0.2s;
+      background: #f8fafc; color: var(--text); font-size: 14px;
     }
     input:focus, select:focus, textarea:focus {
       outline: none; border-color: var(--blue); background: var(--white);
@@ -106,18 +102,34 @@
 
     button {
       background: linear-gradient(135deg, var(--blue), var(--blue-soft)); color: var(--white);
-      border: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; cursor: pointer;
-      font-size: 13px; transition: transform 0.15s ease, box-shadow 0.2s ease;
+      border: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 13px;
     }
-    button:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(11, 60, 145, 0.28); }
     button.yellow { background: linear-gradient(135deg, var(--yellow), var(--yellow-dark)); color: var(--blue-deep); }
-    button.outline { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.45); color: var(--white); box-shadow: none; }
-    button.outline-blue { background: var(--white); border: 1.5px solid var(--blue); color: var(--blue); box-shadow: none; }
+    button.outline { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.45); color: var(--white); }
+    button.outline-blue { background: var(--white); border: 1.5px solid var(--blue); color: var(--blue); }
     button.outline-blue.active { background: var(--blue); color: var(--white); }
 
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    .tabs button { background: var(--white); color: var(--blue-deep); border: 1.5px solid var(--border); box-shadow: none; }
-    .tabs button.active { background: var(--yellow); color: var(--blue-deep); border-color: var(--yellow-dark); }
+    /* Bottom Categorized Navigation Bar */
+    .bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
+      background: var(--white); border-top: 2px solid var(--border);
+      box-shadow: 0 -8px 24px rgba(7, 35, 87, 0.12);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    }
+    .bottom-nav-inner {
+      max-width: 1040px; margin: 0 auto;
+      display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px;
+    }
+    .nav-btn {
+      background: transparent; color: var(--muted); border: none; border-radius: 12px;
+      padding: 7px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; font-size: 11px; font-weight: 700; box-shadow: none;
+    }
+    .nav-btn .ico { font-size: 17px; line-height: 1; }
+    .nav-btn.active {
+      background: linear-gradient(180deg, #fef9c3, #fef08a);
+      color: var(--blue-deep); border: 1px solid var(--yellow-dark);
+    }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 11px; }
     .kpi {
@@ -141,7 +153,7 @@
     .err { color: var(--red); }
     .chart-box { position: relative; height: 220px; width: 100%; margin-top: 8px; }
     .toast {
-      position: fixed; bottom: 18px; right: 18px; background: var(--blue-deep); color: var(--white);
+      position: fixed; bottom: 82px; right: 18px; background: var(--blue-deep); color: var(--white);
       border-left: 5px solid var(--yellow); padding: 12px 16px; border-radius: 10px; font-size: 13px;
       font-weight: 600; z-index: 9998; box-shadow: 0 12px 30px rgba(0,0,0,0.3);
     }
@@ -150,14 +162,12 @@
   </style>
 </head>
 <body>
-  <!-- ANIMATED SPLASH SCREEN -->
   <div id="splash">
     <img class="splash-logo" src="https://i.ibb.co/RGkYkSzF/IMG-20261201-WA0000.jpg" alt="TRUE WIN Logo" />
     <div class="splash-title">TRUE WIN APP</div>
     <div class="splash-sub">Empowering Your Growth • 5-3-2 System</div>
   </div>
 
-  <!-- LOGIN VIEW -->
   <div id="loginView" class="login-bg">
     <div class="login-card">
       <img class="login-logo" src="https://i.ibb.co/RGkYkSzF/IMG-20261201-WA0000.jpg" alt="TRUE WIN Logo" />
@@ -176,7 +186,6 @@
     </div>
   </div>
 
-  <!-- MAIN APP -->
   <div id="appView" class="hidden">
     <div class="wrap">
       <div class="hero">
@@ -195,39 +204,15 @@
         </div>
       </div>
 
-      <div class="tabs">
-        <button class="active" onclick="showTab('dash', this)" data-i18n="tabDash">Dashboard</button>
-        <button onclick="showTab('crm', this)" data-i18n="tabCrm">Leads, FNA & Quotes</button>
-        <button onclick="showTab('policy', this)" data-i18n="tabPolicy">Policy Entry</button>
-        <button onclick="showTab('book', this)" data-i18n="tabBook">Bookings</button>
-        <button id="leaderTabBtn" class="hidden" onclick="showTab('leader', this)">Leader Panel (ORC & Team)</button>
-      </div>
-
-      <!-- DASHBOARD -->
+      <!-- 1. HOME / DASHBOARD -->
       <div id="tab-dash">
         <div class="card">
           <h3><span data-i18n="targetTitle">Daily 5-3-2 Target</span> (<span id="todayDate"></span>)</h3>
           <div class="grid">
-            <div class="kpi">
-              <span>Visits (Target: 5)</span>
-              <strong id="kpiVisits">0 / 5</strong>
-              <div class="bar"><div id="barVisits" style="width:0%"></div></div>
-            </div>
-            <div class="kpi">
-              <span>FNA (Target: 3)</span>
-              <strong id="kpiFna">0 / 3</strong>
-              <div class="bar"><div id="barFna" style="width:0%"></div></div>
-            </div>
-            <div class="kpi">
-              <span>Quotations (Target: 2)</span>
-              <strong id="kpiQuotes">0 / 2</strong>
-              <div class="bar"><div id="barQuotes" style="width:0%"></div></div>
-            </div>
-            <div class="kpi gold">
-              <span>My Monthly Commission</span>
-              <strong id="kpiComm">LKR 0</strong>
-              <span id="kpiMonthFP" class="muted">FP: LKR 0 • 0 NOP</span>
-            </div>
+            <div class="kpi"><span>Visits (Target: 5)</span><strong id="kpiVisits">0 / 5</strong><div class="bar"><div id="barVisits" style="width:0%"></div></div></div>
+            <div class="kpi"><span>FNA (Target: 3)</span><strong id="kpiFna">0 / 3</strong><div class="bar"><div id="barFna" style="width:0%"></div></div></div>
+            <div class="kpi"><span>Quotations (Target: 2)</span><strong id="kpiQuotes">0 / 2</strong><div class="bar"><div id="barQuotes" style="width:0%"></div></div></div>
+            <div class="kpi gold"><span>My Monthly Commission</span><strong id="kpiComm">LKR 0</strong><span id="kpiMonthFP" class="muted">FP: LKR 0 • 0 NOP</span></div>
           </div>
         </div>
 
@@ -251,7 +236,7 @@
         </div>
       </div>
 
-      <!-- LEADS, FNA & QUOTES -->
+      <!-- 2. CRM (LEADS, FNA & QUOTES) -->
       <div id="tab-crm" class="hidden">
         <div class="card">
           <h3>Add Visit / Lead / FNA / Quotation</h3>
@@ -306,7 +291,7 @@
         </div>
       </div>
 
-      <!-- POLICY ENTRY -->
+      <!-- 3. POLICY ENTRY -->
       <div id="tab-policy" class="hidden">
         <div class="card">
           <h3>Submit Policy Entry (Live Commission Update)</h3>
@@ -333,7 +318,7 @@
         </div>
       </div>
 
-      <!-- BOOKINGS -->
+      <!-- 4. BOOKINGS -->
       <div id="tab-book" class="hidden">
         <div class="card">
           <h3>Book / Block Leader Time Slot</h3>
@@ -364,7 +349,7 @@
         </div>
       </div>
 
-      <!-- LEADER ONLY PANEL -->
+      <!-- 5. LEADER PANEL -->
       <div id="tab-leader" class="hidden">
         <div class="card">
           <h3>Leader Income & 25% ORC Dashboard (Private)</h3>
@@ -408,6 +393,17 @@
         </div>
       </div>
     </div>
+
+    <!-- BOTTOM CATEGORIZED NAVIGATION -->
+    <nav class="bottom-nav" aria-label="Dashboard Categories">
+      <div class="bottom-nav-inner">
+        <button class="nav-btn active" onclick="showTab('dash', this)"><span class="ico">🏠</span><span data-i18n="navHome">Home</span></button>
+        <button class="nav-btn" onclick="showTab('crm', this)"><span class="ico">📞</span><span data-i18n="navCrm">CRM</span></button>
+        <button class="nav-btn" onclick="showTab('policy', this)"><span class="ico">📄</span><span data-i18n="navPolicy">Policy</span></button>
+        <button class="nav-btn" onclick="showTab('book', this)"><span class="ico">📅</span><span data-i18n="navBook">Bookings</span></button>
+        <button id="leaderTabBtn" class="nav-btn hidden" onclick="showTab('leader', this)"><span class="ico">👑</span><span data-i18n="navLeader">Leader</span></button>
+      </div>
+    </nav>
   </div>
 
   <div id="toast" class="toast hidden"></div>
@@ -425,8 +421,8 @@
     });
 
     const I18N = {
-      en: { subtitle: "Advisor & Leader Portal", idLabel: "Advisor / Leader ID", pinLabel: "Security PIN", signIn: "Sign In", btn: "සිංහල", tabDash: "Dashboard", tabCrm: "Leads, FNA & Quotes", tabPolicy: "Policy Entry", tabBook: "Bookings", targetTitle: "Daily 5-3-2 Target", annTitle: "Announcements" },
-      si: { subtitle: "උපදේශක සහ නායක පුවරුව", idLabel: "උපදේශක / නායක ID", pinLabel: "ආරක්ෂක PIN", signIn: "ඇතුළු වන්න", btn: "English", tabDash: "උපකරණ පුවරුව", tabCrm: "Leads, FNA සහ Quotes", tabPolicy: "Policy ඇතුළත් කිරීම", tabBook: "Bookings", targetTitle: "දිනපතා 5-3-2 ඉලක්කය", annTitle: "දැන්වීම්" }
+      en: { subtitle: "Advisor & Leader Portal", idLabel: "Advisor / Leader ID", pinLabel: "Security PIN", signIn: "Sign In", btn: "සිංහල", tabDash: "Dashboard", targetTitle: "Daily 5-3-2 Target", annTitle: "Announcements", navHome: "Home", navCrm: "CRM", navPolicy: "Policy", navBook: "Bookings", navLeader: "Leader" },
+      si: { subtitle: "උපදේශක සහ නායක පුවරුව", idLabel: "උපදේශක / නායක ID", pinLabel: "ආරක්ෂක PIN", signIn: "ඇතුළු වන්න", btn: "English", tabDash: "උපකරණ පුවරුව", targetTitle: "දිනපතා 5-3-2 ඉලක්කය", annTitle: "දැන්වීම්", navHome: "මුල් පිටුව", navCrm: "CRM", navPolicy: "Policy", navBook: "Bookings", navLeader: "නායක" }
     };
 
     function toast(msg) {
@@ -494,8 +490,9 @@
     function showTab(name, btn) {
       ["dash", "crm", "policy", "book", "leader"].forEach(t => document.getElementById("tab-" + t).classList.add("hidden"));
       document.getElementById("tab-" + name).classList.remove("hidden");
-      document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".bottom-nav .nav-btn").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function filterLeads(mode, btn) {
@@ -616,10 +613,8 @@
     async function addNewAdvisor() {
       const res = await api({
         action: "addAdvisor", id: creds.id, pin: creds.pin,
-        newName: document.getElementById("naName").value,
-        newPhone: document.getElementById("naPhone").value,
-        newAdvisorId: document.getElementById("naId").value,
-        newPin: document.getElementById("naPin").value,
+        newName: document.getElementById("naName").value, newPhone: document.getElementById("naPhone").value,
+        newAdvisorId: document.getElementById("naId").value, newPin: document.getElementById("naPin").value,
         newRole: document.getElementById("naRole").value
       });
       document.getElementById("naMsg").textContent = res.ok ? `Advisor added (${res.advisorId})!` : (res.error || "Error");
