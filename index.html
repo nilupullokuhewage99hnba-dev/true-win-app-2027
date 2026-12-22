@@ -3,52 +3,115 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TRUE WIN APP — Advisor & Leader Portal</title>
+  <title>TRUE WIN APP — Next-Level Portal</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg: #070d19;
-      --card: #111b30;
-      --card-2: #0c1424;
-      --border: #223354;
-      --accent: #2563eb;
+      --bg: #050a14;
+      --glass: rgba(17, 27, 48, 0.78);
+      --glass-2: rgba(10, 18, 34, 0.85);
+      --border: rgba(148, 163, 184, 0.16);
+      --accent: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.35);
       --gold: #f59e0b;
       --green: #10b981;
       --danger: #f87171;
-      --text: #f1f5f9;
+      --text: #f8fafc;
       --muted: #94a3b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 16px; max-width: 980px; margin: 0 auto; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 14px; }
-    h1, h2, h3 { margin-bottom: 10px; font-weight: 700; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+    /* Animated ambient gradient background */
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.22;
+      z-index: -1;
+      animation: floatAura 14s ease-in-out infinite alternate;
+    }
+    body::before { background: #2563eb; top: -120px; left: -120px; }
+    body::after { background: #f59e0b; bottom: -140px; right: -120px; animation-delay: -5s; }
+    @keyframes floatAura {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(45px, 35px) scale(1.12); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; }
+    .card {
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      animation: fadeUp 0.4s ease both;
+    }
+    .brand-dot {
+      display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+      background: var(--green); box-shadow: 0 0 10px var(--green);
+      margin-right: 6px; animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(1.25); }
+    }
+    h2, h3 { font-weight: 700; margin-bottom: 10px; letter-spacing: 0.2px; }
     .muted { color: var(--muted); font-size: 13px; }
     .field { margin-bottom: 12px; }
     label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
     input, select, textarea {
-      width: 100%; padding: 10px 12px; border-radius: 9px;
-      border: 1px solid var(--border); background: var(--card-2); color: var(--text); font-size: 14px;
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--glass-2);
+      color: var(--text); font-size: 14px; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow);
     }
     button {
-      background: var(--accent); color: #fff; border: none; padding: 10px 15px;
-      border-radius: 9px; font-weight: 600; cursor: pointer; font-size: 13px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff; border: none; padding: 10px 15px; border-radius: 10px;
+      font-weight: 600; cursor: pointer; font-size: 13px;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s;
     }
-    button.gold { background: var(--gold); color: #070d19; }
-    button.outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
-    .kpi { background: var(--card-2); border: 1px solid var(--border); border-radius: 11px; padding: 13px; }
+    button:hover { transform: translateY(-1px); box-shadow: 0 6px 18px var(--accent-glow); }
+    button:active { transform: translateY(0); }
+    button.gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #050a14; }
+    button.outline { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); color: var(--text); box-shadow: none; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+    .kpi {
+      background: var(--glass-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .kpi:hover { transform: translateY(-2px); border-color: rgba(59, 130, 246, 0.45); }
     .kpi span { font-size: 12px; color: var(--muted); }
-    .kpi strong { display: block; font-size: 22px; margin-top: 4px; }
-    .bar { height: 6px; background: #1e293b; border-radius: 99px; margin-top: 8px; overflow: hidden; }
-    .bar > div { height: 100%; background: var(--green); transition: width 0.25s ease; }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    .tabs button.active { background: var(--gold); color: #070d19; }
+    .kpi strong { display: block; font-size: 22px; margin-top: 5px; }
+    .bar { height: 7px; background: #1e293b; border-radius: 99px; margin-top: 8px; overflow: hidden; }
+    .bar > div { height: 100%; background: linear-gradient(90deg, #10b981, #34d399); border-radius: 99px; transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
     .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-    .badge { display: inline-block; font-size: 11px; padding: 3px 9px; border-radius: 99px; background: #1e293b; color: var(--gold); margin-left: 6px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tabs button { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text); box-shadow: none; }
+    .tabs button.active { background: linear-gradient(135deg, #f59e0b, #d97706); color: #050a14; border-color: transparent; }
+    .badge { display: inline-block; font-size: 11px; padding: 3px 9px; border-radius: 99px; background: rgba(245, 158, 11, 0.16); color: var(--gold); border: 1px solid rgba(245, 158, 11, 0.35); margin-left: 6px; }
+    .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
     th, td { border-bottom: 1px solid var(--border); padding: 9px 7px; text-align: left; vertical-align: top; }
     th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
-    .table-wrap { overflow-x: auto; }
     .hidden { display: none !important; }
     .msg { font-size: 13px; margin-top: 8px; color: var(--green); }
     .err { color: var(--danger); }
@@ -56,225 +119,233 @@
     .ann-item:last-child { border-bottom: none; }
     .toast {
       position: fixed; bottom: 18px; right: 18px; background: #0f172a; border: 1px solid var(--gold);
-      color: var(--text); padding: 10px 14px; border-radius: 10px; font-size: 13px; z-index: 999;
+      color: var(--text); padding: 10px 15px; border-radius: 10px; font-size: 13px; z-index: 999;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45); animation: fadeUp 0.25s ease;
     }
+    .chart-box { position: relative; height: 220px; width: 100%; margin-top: 8px; }
   </style>
 </head>
 <body>
-  <!-- LOGIN VIEW (Clean: no ID/PIN examples) -->
-  <div id="loginView" class="card" style="max-width:410px;margin:52px auto;">
-    <h2 style="text-align:center;">TRUE WIN APP</h2>
-    <p class="muted" style="text-align:center;margin-bottom:18px;" data-i18n="subtitle">Advisor & Leader Portal</p>
-    <div class="field">
-      <label data-i18n="idLabel">Advisor / Leader ID</label>
-      <input id="loginId" autocomplete="username" />
-    </div>
-    <div class="field">
-      <label data-i18n="pinLabel">Security PIN</label>
-      <input id="loginPin" type="password" autocomplete="current-password" />
-    </div>
-    <button id="loginBtn" style="width:100%;" onclick="login()" data-i18n="signIn">Sign In</button>
-    <div id="loginErr" class="msg err"></div>
-  </div>
-
-  <!-- APP VIEW -->
-  <div id="appView" class="hidden">
-    <div class="topbar">
-      <div>
-        <strong id="userName"></strong>
-        <span id="userRole" class="badge"></span>
+  <div class="wrap">
+    <!-- LOGIN -->
+    <div id="loginView" class="card" style="max-width:410px;margin:56px auto;">
+      <div style="text-align:center;margin-bottom:18px;">
+        <h2><span class="brand-dot"></span>TRUE WIN APP</h2>
+        <p class="muted" data-i18n="subtitle">Advisor & Leader Portal</p>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="outline" onclick="toggleLang()" id="langBtn">සිංහල</button>
-        <button class="outline" onclick="copyShareSummary()">Copy WA</button>
-        <button class="outline" onclick="loadDashboard()">Refresh</button>
-        <button class="outline" onclick="logout()">Logout</button>
+      <div class="field">
+        <label data-i18n="idLabel">Advisor / Leader ID</label>
+        <input id="loginId" autocomplete="username" />
       </div>
+      <div class="field">
+        <label data-i18n="pinLabel">Security PIN</label>
+        <input id="loginPin" type="password" autocomplete="current-password" />
+      </div>
+      <button id="loginBtn" style="width:100%;" onclick="login()" data-i18n="signIn">Sign In</button>
+      <div id="loginErr" class="msg err"></div>
     </div>
 
-    <div class="tabs">
-      <button class="active" onclick="showTab('dash', this)" data-i18n="tabDash">Dashboard</button>
-      <button onclick="showTab('crm', this)" data-i18n="tabCrm">Activity & Leads</button>
-      <button onclick="showTab('policy', this)" data-i18n="tabPolicy">Policy Entry</button>
-      <button onclick="showTab('book', this)" data-i18n="tabBook">Bookings</button>
-      <button id="leaderTabBtn" class="hidden" onclick="showTab('leader', this)">Leader Panel (ORC)</button>
-    </div>
-
-    <!-- DASHBOARD -->
-    <div id="tab-dash">
-      <div class="card">
-        <h3><span data-i18n="targetTitle">Daily 5-3-2 Target</span> (<span id="todayDate"></span>)</h3>
-        <div class="grid">
-          <div class="kpi">
-            <span>Visits (Target: 5)</span>
-            <strong id="kpiVisits">0 / 5</strong>
-            <div class="bar"><div id="barVisits" style="width:0%"></div></div>
-          </div>
-          <div class="kpi">
-            <span>FNA (Target: 3)</span>
-            <strong id="kpiFna">0 / 3</strong>
-            <div class="bar"><div id="barFna" style="width:0%"></div></div>
-          </div>
-          <div class="kpi">
-            <span>Quotations (Target: 2)</span>
-            <strong id="kpiQuotes">0 / 2</strong>
-            <div class="bar"><div id="barQuotes" style="width:0%"></div></div>
-          </div>
+    <!-- MAIN APP -->
+    <div id="appView" class="hidden">
+      <div class="topbar card" style="padding:14px 16px;">
+        <div>
+          <span class="brand-dot"></span>
+          <strong id="userName"></strong>
+          <span id="userRole" class="badge"></span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <input id="monthPicker" type="month" style="width:auto;padding:7px 10px;font-size:12px;" onchange="loadDashboard()" />
+          <button class="outline" onclick="toggleLang()" id="langBtn">සිංහල</button>
+          <button class="outline" onclick="copyShareSummary()">Copy WA</button>
+          <button class="outline" onclick="loadDashboard()">↻ Live</button>
+          <button class="outline" onclick="logout()">Logout</button>
         </div>
       </div>
 
-      <div class="card">
-        <h3 data-i18n="annTitle">Announcements</h3>
-        <div id="annList"></div>
+      <div class="tabs">
+        <button class="active" onclick="showTab('dash', this)" data-i18n="tabDash">Dashboard</button>
+        <button onclick="showTab('crm', this)" data-i18n="tabCrm">Activity & Leads</button>
+        <button onclick="showTab('policy', this)" data-i18n="tabPolicy">Policy Entry</button>
+        <button onclick="showTab('book', this)" data-i18n="tabBook">Bookings</button>
+        <button id="leaderTabBtn" class="hidden" onclick="showTab('leader', this)">Leader Panel (ORC)</button>
       </div>
 
-      <div class="card">
-        <h3 data-i18n="actTitle">Recent CRM Activities</h3>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Date</th><th>Advisor</th><th>Client</th><th>Type</th><th>Location</th><th>Notes</th></tr></thead>
-            <tbody id="actTable"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- ACTIVITY & LEADS -->
-    <div id="tab-crm" class="hidden">
-      <div class="card">
-        <h3>Log Daily Activity</h3>
-        <div class="grid">
-          <div class="field"><label>Client Name</label><input id="cName" /></div>
-          <div class="field"><label>Client Phone</label><input id="cPhone" /></div>
-          <div class="field"><label>Location</label><input id="cLoc" /></div>
-          <div class="field">
-            <label>Activity Type</label>
-            <select id="cType">
-              <option>New Visit</option>
-              <option>FNA</option>
-              <option>Quotation</option>
-              <option>Follow Up</option>
-              <option>Closing</option>
-            </select>
-          </div>
-          <div class="field"><label>Next Appointment</label><input id="cNext" type="date" /></div>
-        </div>
-        <div class="field"><label>Notes</label><textarea id="cNotes" rows="2"></textarea></div>
-        <button onclick="saveActivity()">Save Activity</button>
-        <div id="crmMsg" class="msg"></div>
-      </div>
-
-      <div class="card">
-        <h3>Quick Lead Status Update</h3>
-        <div class="grid">
-          <div class="field"><label>Client Name</label><input id="lName" /></div>
-          <div class="field"><label>Client Phone</label><input id="lPhone" /></div>
-          <div class="field"><label>Called</label><select id="lCalled"><option value="true">TRUE</option><option value="false">FALSE</option></select></div>
-          <div class="field"><label>Quoted</label><select id="lQuoted"><option value="true">TRUE</option><option value="false">FALSE</option></select></div>
-        </div>
-        <button onclick="saveLeadStatus()">Update Lead Status</button>
-        <div id="leadMsg" class="msg"></div>
-        <div class="table-wrap" style="margin-top:10px;">
-          <table>
-            <thead><tr><th>Advisor</th><th>Client</th><th>Phone</th><th>Called</th><th>Quoted</th><th>Updated</th></tr></thead>
-            <tbody id="leadTable"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- POLICY ENTRY -->
-    <div id="tab-policy" class="hidden">
-      <div class="card">
-        <h3>Submit Policy Entry</h3>
-        <div class="grid">
-          <div class="field"><label>Month (YYYY-MM)</label><input id="pMonth" placeholder="2027-01" /></div>
-          <div class="field"><label>Client Name</label><input id="pClient" /></div>
-          <div class="field">
-            <label>Product</label>
-            <select id="pProd">
-              <option>Privileged Life</option>
-              <option>Privileged Fast</option>
-              <option>Privileged Protect</option>
-              <option>Privileged Legacy</option>
-              <option>FD / Single Premium</option>
-            </select>
-          </div>
-          <div class="field"><label>Premium (LKR)</label><input id="pPrem" type="number" /></div>
-          <div class="field"><label>Frequency</label><select id="pFreq"><option>Annual</option><option>Semi-Annual</option><option>Quarterly</option><option>Monthly</option><option>Single</option></select></div>
-          <div class="field"><label>Type</label><select id="pType"><option>FP</option><option>FYP_New</option><option>FYP_Old</option></select></div>
-        </div>
-        <div class="field"><label>Notes</label><input id="pNotes" /></div>
-        <button onclick="savePolicy()">Save Policy</button>
-        <div id="policyMsg" class="msg"></div>
-      </div>
-    </div>
-
-    <!-- BOOKINGS -->
-    <div id="tab-book" class="hidden">
-      <div class="card">
-        <h3>Book / Block Leader Time Slot</h3>
-        <div class="grid">
-          <div class="field"><label>Date</label><input id="bDate" type="date" /></div>
-          <div class="field">
-            <label>Time Slot</label>
-            <select id="bSlot">
-              <option>09:00 AM - 11:00 AM</option>
-              <option>11:30 AM - 01:30 PM</option>
-              <option>02:30 PM - 04:30 PM</option>
-              <option>05:00 PM - 07:00 PM</option>
-            </select>
-          </div>
-          <div class="field"><label>Client / Reason</label><input id="bClient" /></div>
-          <div class="field"><label>Location</label><input id="bLoc" /></div>
-          <div class="field">
-            <label>Purpose</label>
-            <select id="bPurp">
-              <option>Joint Visit / Closing</option>
-              <option>FNA Support</option>
-              <option>Blocked</option>
-            </select>
+      <!-- DASHBOARD TAB -->
+      <div id="tab-dash">
+        <div class="card">
+          <h3><span data-i18n="targetTitle">Daily 5-3-2 Target</span> <span class="muted">(<span id="todayDate"></span>)</span></h3>
+          <div class="grid">
+            <div class="kpi">
+              <span>Visits (Target: 5)</span>
+              <strong id="kpiVisits">0 / 5</strong>
+              <div class="bar"><div id="barVisits" style="width:0%"></div></div>
+            </div>
+            <div class="kpi">
+              <span>FNA (Target: 3)</span>
+              <strong id="kpiFna">0 / 3</strong>
+              <div class="bar"><div id="barFna" style="width:0%"></div></div>
+            </div>
+            <div class="kpi">
+              <span>Quotations (Target: 2)</span>
+              <strong id="kpiQuotes">0 / 2</strong>
+              <div class="bar"><div id="barQuotes" style="width:0%"></div></div>
+            </div>
+            <div class="kpi">
+              <span>Month FP (<span id="activeMonthLabel"></span>)</span>
+              <strong id="kpiMonthFP" style="color:var(--gold);">LKR 0</strong>
+              <span id="kpiMonthNOP" class="muted">0 NOP</span>
+            </div>
           </div>
         </div>
-        <button onclick="saveBooking()">Submit Booking</button>
-        <div id="bookMsg" class="msg"></div>
-      </div>
-      <div class="card">
-        <h3>Bookings & Blocked Slots</h3>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Date</th><th>Slot</th><th>Advisor</th><th>Client</th><th>Location</th><th>Purpose</th><th>Status</th></tr></thead>
-            <tbody id="bookTable"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
 
-    <!-- LEADER ONLY (STRICT ROLE GATED) -->
-    <div id="tab-leader" class="hidden">
-      <div class="card">
-        <h3>Leader Command Center (Private — 25% ORC)</h3>
-        <div class="grid">
-          <div class="kpi"><span>Team Commission Pool</span><strong id="orcPool">LKR 0</strong></div>
-          <div class="kpi"><span>Manager 25% ORC</span><strong id="orcVal" style="color:var(--gold);">LKR 0</strong></div>
+        <div class="card">
+          <h3>Live Monthly Activity Trend</h3>
+          <div class="chart-box">
+            <canvas id="trendChart"></canvas>
+          </div>
         </div>
-        <div class="table-wrap" style="margin-top:12px;">
-          <table>
-            <thead><tr><th>Advisor</th><th>Visits</th><th>FNA</th><th>Quotes</th><th>NOP</th><th>FP (LKR)</th><th>25% ORC</th></tr></thead>
-            <tbody id="teamTable"></tbody>
-          </table>
+
+        <div class="card">
+          <h3 data-i18n="annTitle">Announcements</h3>
+          <div id="annList"></div>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="actTitle">Recent CRM Activities</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Advisor</th><th>Client</th><th>Type</th><th>Location</th><th>Notes</th></tr></thead>
+              <tbody id="actTable"></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
-      <div class="card">
-        <h3>Publish Announcement</h3>
-        <div class="grid">
-          <div class="field"><label>Category</label><select id="aCat"><option>Update</option><option>Urgent</option><option>Motivation</option></select></div>
-          <div class="field"><label>Title</label><input id="aTitle" /></div>
+      <!-- ACTIVITY & LEADS TAB -->
+      <div id="tab-crm" class="hidden">
+        <div class="card">
+          <h3>Log Daily Activity</h3>
+          <div class="grid">
+            <div class="field"><label>Client Name</label><input id="cName" /></div>
+            <div class="field"><label>Client Phone</label><input id="cPhone" /></div>
+            <div class="field"><label>Location</label><input id="cLoc" /></div>
+            <div class="field">
+              <label>Activity Type</label>
+              <select id="cType"><option>New Visit</option><option>FNA</option><option>Quotation</option><option>Follow Up</option><option>Closing</option></select>
+            </div>
+            <div class="field"><label>Next Appointment</label><input id="cNext" type="date" /></div>
+          </div>
+          <div class="field"><label>Notes</label><textarea id="cNotes" rows="2"></textarea></div>
+          <button onclick="saveActivity()">Save Activity</button>
+          <div id="crmMsg" class="msg"></div>
         </div>
-        <div class="field"><label>Message</label><textarea id="aMsg" rows="2"></textarea></div>
-        <button class="gold" onclick="saveAnnouncement()">Publish</button>
-        <div id="annMsg" class="msg"></div>
+
+        <div class="card">
+          <h3>Quick Lead Status Sync</h3>
+          <div class="grid">
+            <div class="field"><label>Client Name</label><input id="lName" /></div>
+            <div class="field"><label>Client Phone</label><input id="lPhone" /></div>
+            <div class="field"><label>Called</label><select id="lCalled"><option value="true">TRUE</option><option value="false">FALSE</option></select></div>
+            <div class="field"><label>Quoted</label><select id="lQuoted"><option value="true">TRUE</option><option value="false">FALSE</option></select></div>
+          </div>
+          <button onclick="saveLeadStatus()">Update Lead Status</button>
+          <div id="leadMsg" class="msg"></div>
+          <div class="table-wrap" style="margin-top:10px;">
+            <table>
+              <thead><tr><th>Advisor</th><th>Client</th><th>Phone</th><th>Called</th><th>Quoted</th><th>Updated</th></tr></thead>
+              <tbody id="leadTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- POLICY ENTRY TAB -->
+      <div id="tab-policy" class="hidden">
+        <div class="card">
+          <h3>Submit Policy Entry</h3>
+          <div class="grid">
+            <div class="field"><label>Month (YYYY-MM)</label><input id="pMonth" type="month" /></div>
+            <div class="field"><label>Client Name</label><input id="pClient" /></div>
+            <div class="field">
+              <label>Product</label>
+              <select id="pProd">
+                <option>Privileged Life</option>
+                <option>Privileged Fast</option>
+                <option>Privileged Protect</option>
+                <option>Privileged Legacy</option>
+                <option>FD / Single Premium</option>
+              </select>
+            </div>
+            <div class="field"><label>Premium (LKR)</label><input id="pPrem" type="number" /></div>
+            <div class="field"><label>Frequency</label><select id="pFreq"><option>Annual</option><option>Semi-Annual</option><option>Quarterly</option><option>Monthly</option><option>Single</option></select></div>
+            <div class="field"><label>Type</label><select id="pType"><option>FP</option><option>FYP_New</option><option>FYP_Old</option></select></div>
+          </div>
+          <div class="field"><label>Notes</label><input id="pNotes" /></div>
+          <button onclick="savePolicy()">Save Policy</button>
+          <div id="policyMsg" class="msg"></div>
+        </div>
+      </div>
+
+      <!-- BOOKINGS TAB -->
+      <div id="tab-book" class="hidden">
+        <div class="card">
+          <h3>Book / Block Leader Time Slot</h3>
+          <div class="grid">
+            <div class="field"><label>Date</label><input id="bDate" type="date" /></div>
+            <div class="field">
+              <label>Time Slot</label>
+              <select id="bSlot"><option>09:00 AM - 11:00 AM</option><option>11:30 AM - 01:30 PM</option><option>02:30 PM - 04:30 PM</option><option>05:00 PM - 07:00 PM</option></select>
+            </div>
+            <div class="field"><label>Client / Reason</label><input id="bClient" /></div>
+            <div class="field"><label>Location</label><input id="bLoc" /></div>
+            <div class="field">
+              <label>Purpose</label>
+              <select id="bPurp"><option>Joint Visit / Closing</option><option>FNA Support</option><option>Blocked</option></select>
+            </div>
+          </div>
+          <button onclick="saveBooking()">Submit Booking</button>
+          <div id="bookMsg" class="msg"></div>
+        </div>
+        <div class="card">
+          <h3>Schedule</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Slot</th><th>Advisor</th><th>Client</th><th>Location</th><th>Purpose</th><th>Status</th></tr></thead>
+              <tbody id="bookTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEADER ONLY TAB -->
+      <div id="tab-leader" class="hidden">
+        <div class="card">
+          <h3>Leader Command Center (Private — 25% ORC)</h3>
+          <div class="grid">
+            <div class="kpi"><span>Team Commission Pool</span><strong id="orcPool">LKR 0</strong></div>
+            <div class="kpi"><span>Manager 25% ORC</span><strong id="orcVal" style="color:var(--gold);">LKR 0</strong></div>
+          </div>
+          <div class="chart-box" style="margin-top:14px;">
+            <canvas id="teamChart"></canvas>
+          </div>
+          <div class="table-wrap" style="margin-top:12px;">
+            <table>
+              <thead><tr><th>Advisor</th><th>Visits</th><th>FNA</th><th>Quotes</th><th>NOP</th><th>FP (LKR)</th><th>25% ORC</th></tr></thead>
+              <tbody id="teamTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Publish Team Announcement</h3>
+          <div class="grid">
+            <div class="field"><label>Category</label><select id="aCat"><option>Update</option><option>Urgent</option><option>Motivation</option></select></div>
+            <div class="field"><label>Title</label><input id="aTitle" /></div>
+          </div>
+          <div class="field"><label>Message</label><textarea id="aMsg" rows="2"></textarea></div>
+          <button class="gold" onclick="saveAnnouncement()">Publish</button>
+          <div id="annMsg" class="msg"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -285,35 +356,21 @@
     const API_URL = "https://script.google.com/macros/s/AKfycbzaE3JTrInfksX9-cIbDpClbNlk8K70W9SI-QcoZbv2wAQSIO7TuEaR1ujqKGh5hT-3AQ/exec";
     let creds = { id: "", pin: "" };
     let curLang = "en";
+    let trendChartObj = null;
+    let teamChartObj = null;
 
     const I18N = {
       en: {
-        subtitle: "Advisor & Leader Portal",
-        idLabel: "Advisor / Leader ID",
-        pinLabel: "Security PIN",
-        signIn: "Sign In",
-        btn: "සිංහල",
-        tabDash: "Dashboard",
-        tabCrm: "Activity & Leads",
-        tabPolicy: "Policy Entry",
-        tabBook: "Bookings",
-        targetTitle: "Daily 5-3-2 Target",
-        annTitle: "Announcements",
-        actTitle: "Recent CRM Activities"
+        subtitle: "Advisor & Leader Portal", idLabel: "Advisor / Leader ID", pinLabel: "Security PIN",
+        signIn: "Sign In", btn: "සිංහල", tabDash: "Dashboard", tabCrm: "Activity & Leads",
+        tabPolicy: "Policy Entry", tabBook: "Bookings", targetTitle: "Daily 5-3-2 Target",
+        annTitle: "Announcements", actTitle: "Recent CRM Activities"
       },
       si: {
-        subtitle: "උපදේශක සහ නායක පුවරුව",
-        idLabel: "උපදේශක / නායක ID",
-        pinLabel: "ආරක්ෂක PIN",
-        signIn: "ඇතුළු වන්න",
-        btn: "English",
-        tabDash: "උපකරණ පුවරුව",
-        tabCrm: "ක්‍රියාකාරකම් සහ Leads",
-        tabPolicy: "Policy ඇතුළත් කිරීම",
-        tabBook: "Bookings",
-        targetTitle: "දිනපතා 5-3-2 ඉලක්කය",
-        annTitle: "දැන්වීම්",
-        actTitle: "මෑත CRM ක්‍රියාකාරකම්"
+        subtitle: "උපදේශක සහ නායක පුවරුව", idLabel: "උපදේශක / නායක ID", pinLabel: "ආරක්ෂක PIN",
+        signIn: "ඇතුළු වන්න", btn: "English", tabDash: "උපකරණ පුවරුව", tabCrm: "ක්‍රියාකාරකම් සහ Leads",
+        tabPolicy: "Policy ඇතුළත් කිරීම", tabBook: "Bookings", targetTitle: "දිනපතා 5-3-2 ඉලක්කය",
+        annTitle: "දැන්වීම්", actTitle: "මෑත CRM ක්‍රියාකාරකම්"
       }
     };
 
@@ -322,23 +379,25 @@
       el.textContent = msg;
       el.classList.remove("hidden");
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2400);
+    }
+
+    function esc(v) {
+      return String(v === null || v === undefined ? "" : v)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
 
     function toggleLang() {
       curLang = curLang === "en" ? "si" : "en";
       document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.getAttribute("data-i18n");
-        if (I18N[curLang][key]) el.textContent = I18N[curLang][key];
+        const k = el.getAttribute("data-i18n");
+        if (I18N[curLang][k]) el.textContent = I18N[curLang][k];
       });
       document.getElementById("langBtn").textContent = I18N[curLang].btn;
     }
 
     async function api(payload) {
-      const res = await fetch(API_URL, {
-        method: "POST",
-        body: JSON.stringify(payload)
-      });
+      const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
       return res.json();
     }
 
@@ -351,13 +410,11 @@
       btn.disabled = true;
       try {
         const data = await api({ action: "login", id: creds.id, pin: creds.pin });
-        if (!data.ok) {
-          errEl.textContent = data.error || "Login failed";
-          return;
-        }
+        if (!data.ok) { errEl.textContent = data.error || "Login failed"; return; }
         document.getElementById("loginView").classList.add("hidden");
         document.getElementById("appView").classList.remove("hidden");
         await loadDashboard();
+        toast("Welcome back, " + data.user.name);
       } catch (e) {
         errEl.textContent = "Network error: " + e.message;
       } finally {
@@ -383,20 +440,65 @@
       if (btn) btn.classList.add("active");
     }
 
-    function esc(v) {
-      return String(v === null || v === undefined ? "" : v)
-        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    function renderTrendChart(trend) {
+      const ctx = document.getElementById("trendChart").getContext("2d");
+      if (trendChartObj) trendChartObj.destroy();
+      const labels = (trend || []).map(t => t.date.slice(5));
+      trendChartObj = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: labels.length ? labels : ["No Data"],
+          datasets: [
+            { label: "Visits", data: trend.map(t => t.visits), borderColor: "#3b82f6", backgroundColor: "rgba(59,130,246,0.18)", tension: 0.35, fill: true },
+            { label: "FNA", data: trend.map(t => t.fna), borderColor: "#10b981", backgroundColor: "rgba(16,185,129,0.12)", tension: 0.35, fill: true },
+            { label: "Quotes", data: trend.map(t => t.quotes), borderColor: "#f59e0b", backgroundColor: "rgba(245,158,11,0.12)", tension: 0.35, fill: true }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: "#cbd5e1" } } },
+          scales: {
+            x: { ticks: { color: "#94a3b8" }, grid: { color: "rgba(148,163,184,0.08)" } },
+            y: { beginAtZero: true, ticks: { color: "#94a3b8", precision: 0 }, grid: { color: "rgba(148,163,184,0.08)" } }
+          }
+        }
+      });
+    }
+
+    function renderTeamChart(team) {
+      const ctx = document.getElementById("teamChart").getContext("2d");
+      if (teamChartObj) teamChartObj.destroy();
+      teamChartObj = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: (team || []).map(t => t.name.split(" ")[0]),
+          datasets: [
+            { label: "Monthly FP (LKR)", data: (team || []).map(t => t.fp), backgroundColor: "rgba(59,130,246,0.75)", borderRadius: 6 },
+            { label: "25% ORC (LKR)", data: (team || []).map(t => t.orc25), backgroundColor: "rgba(245,158,11,0.85)", borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: "#cbd5e1" } } },
+          scales: {
+            x: { ticks: { color: "#94a3b8" }, grid: { display: false } },
+            y: { beginAtZero: true, ticks: { color: "#94a3b8" }, grid: { color: "rgba(148,163,184,0.08)" } }
+          }
+        }
+      });
     }
 
     async function loadDashboard() {
-      const d = await api({ action: "getDashboard", id: creds.id, pin: creds.pin });
-      if (!d.ok) {
-        toast(d.error || "Failed to load");
-        return;
-      }
+      const monthVal = document.getElementById("monthPicker").value;
+      const d = await api({ action: "getDashboard", id: creds.id, pin: creds.pin, month: monthVal });
+      if (!d.ok) { toast(d.error || "Failed to sync"); return; }
+
       document.getElementById("userName").textContent = d.user.name;
       document.getElementById("userRole").textContent = d.user.role;
       document.getElementById("todayDate").textContent = d.today;
+      document.getElementById("activeMonthLabel").textContent = d.activeMonth;
+      if (!monthVal) document.getElementById("monthPicker").value = d.activeMonth;
+      if (!document.getElementById("pMonth").value) document.getElementById("pMonth").value = d.activeMonth;
 
       const s = d.myStats || {};
       const v = Number(s.todayVisits || 0);
@@ -408,6 +510,10 @@
       document.getElementById("barFna").style.width = `${Math.min(100, (f / 3) * 100)}%`;
       document.getElementById("kpiQuotes").textContent = `${q} / 2`;
       document.getElementById("barQuotes").style.width = `${Math.min(100, q * 50)}%`;
+      document.getElementById("kpiMonthFP").textContent = "LKR " + Math.round(Number(s.monthFP || 0)).toLocaleString();
+      document.getElementById("kpiMonthNOP").textContent = `${Number(s.monthNOP || 0)} NOP`;
+
+      renderTrendChart(d.trend || []);
 
       document.getElementById("annList").innerHTML = (d.announcements || []).map(a =>
         `<div class="ann-item"><span class="badge">${esc(a.Category)}</span> <strong>${esc(a.Title)}</strong><p class="muted" style="margin-top:4px;">${esc(a.Message)}</p></div>`
@@ -433,6 +539,7 @@
         document.getElementById("teamTable").innerHTML = (d.leaderPanel.team || []).map(t =>
           `<tr><td>${esc(t.name)}</td><td>${t.visits}</td><td>${t.fna}</td><td>${t.quotes}</td><td>${t.nop}</td><td>${Math.round(t.fp).toLocaleString()}</td><td>${Math.round(t.orc25).toLocaleString()}</td></tr>`
         ).join("");
+        renderTeamChart(d.leaderPanel.team || []);
       } else {
         leaderBtn.classList.add("hidden");
         document.getElementById("tab-leader").classList.add("hidden");
@@ -453,7 +560,7 @@
         notes: document.getElementById("cNotes").value
       });
       document.getElementById("crmMsg").textContent = res.ok ? "Saved!" : (res.error || "Error");
-      if (res.ok) { toast("Activity saved"); loadDashboard(); }
+      if (res.ok) { toast("Activity logged live"); loadDashboard(); }
     }
 
     async function saveLeadStatus() {
@@ -465,7 +572,7 @@
         quoted: document.getElementById("lQuoted").value === "true"
       });
       document.getElementById("leadMsg").textContent = res.ok ? (res.updated ? "Updated!" : "Added!") : (res.error || "Error");
-      if (res.ok) { toast("Lead status synced"); loadDashboard(); }
+      if (res.ok) { toast("Lead synced"); loadDashboard(); }
     }
 
     async function savePolicy() {
@@ -480,7 +587,7 @@
         notes: document.getElementById("pNotes").value
       });
       document.getElementById("policyMsg").textContent = res.ok ? `Saved (${res.policyId})` : (res.error || "Error");
-      if (res.ok) { toast("Policy saved"); loadDashboard(); }
+      if (res.ok) { toast("Policy recorded"); loadDashboard(); }
     }
 
     async function saveBooking() {
@@ -493,7 +600,7 @@
         purpose: document.getElementById("bPurp").value
       });
       document.getElementById("bookMsg").textContent = res.ok ? `Booked (${res.bookingId})` : (res.error || "Error");
-      if (res.ok) { toast("Booking saved"); loadDashboard(); }
+      if (res.ok) { toast("Slot updated"); loadDashboard(); }
     }
 
     async function saveAnnouncement() {
@@ -504,7 +611,7 @@
         message: document.getElementById("aMsg").value
       });
       document.getElementById("annMsg").textContent = res.ok ? "Published!" : (res.error || "Error");
-      if (res.ok) { toast("Announcement published"); loadDashboard(); }
+      if (res.ok) { toast("Announcement live"); loadDashboard(); }
     }
 
     function copyShareSummary() {
@@ -512,7 +619,8 @@
       const v = document.getElementById("kpiVisits").textContent || "0 / 5";
       const f = document.getElementById("kpiFna").textContent || "0 / 3";
       const q = document.getElementById("kpiQuotes").textContent || "0 / 2";
-      const text = `TRUE WIN APP — 5-3-2 Update\n${name}\nVisits: ${v} | FNA: ${f} | Quotes: ${q}`;
+      const m = document.getElementById("activeMonthLabel").textContent || "";
+      const text = `TRUE WIN APP — 5-3-2 Live Update (${m})\n${name}\nVisits: ${v} | FNA: ${f} | Quotes: ${q}`;
       navigator.clipboard?.writeText(text);
       toast("WhatsApp summary copied");
     }
