@@ -3,107 +3,210 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TRUE WIN APP — Portal</title>
+  <title>TRUE WIN APP — Advisor & Leader Portal</title>
   <style>
-    :root { --bg:#0b1220; --card:#131d33; --border:#243456; --accent:#2563eb; --gold:#f59e0b; --green:#10b981; --text:#f1f5f9; --muted:#94a3b8; }
-    * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,sans-serif; }
-    body { background:var(--bg); color:var(--text); padding:16px; max-width:920px; margin:auto; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:14px; }
-    h1,h2,h3 { margin-bottom:10px; }
-    .field { margin-bottom:12px; }
-    label { display:block; font-size:12px; color:var(--muted); margin-bottom:4px; }
-    input,select,textarea { width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--border); background:#0f172a; color:var(--text); font-size:14px; }
-    button { background:var(--accent); color:#fff; border:none; padding:10px 16px; border-radius:8px; font-weight:600; cursor:pointer; }
-    button.gold { background:var(--gold); color:#0b1220; }
-    button.outline { background:transparent; border:1px solid var(--border); }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; }
-    .kpi { background:#0f172a; border:1px solid var(--border); border-radius:10px; padding:12px; }
-    .kpi span { font-size:12px; color:var(--muted); }
-    .kpi strong { display:block; font-size:22px; margin-top:4px; }
-    .bar { height:6px; background:#1e293b; border-radius:4px; margin-top:6px; overflow:hidden; }
-    .bar > div { height:100%; background:var(--green); }
-    table { width:100%; border-collapse:collapse; font-size:13px; margin-top:8px; }
-    th,td { border-bottom:1px solid var(--border); padding:8px 6px; text-align:left; }
-    th { color:var(--muted); font-size:11px; text-transform:uppercase; }
-    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
-    .tabs button { padding:8px 12px; font-size:13px; }
-    .tabs button.active { background:var(--gold); color:#0b1220; }
-    .hidden { display:none !important; }
-    .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
-    .badge { font-size:11px; padding:3px 8px; border-radius:99px; background:#1e293b; color:var(--gold); }
-    .msg { font-size:13px; margin-top:8px; color:var(--green); }
-    .err { color:#f87171; }
+    :root {
+      --bg: #070d19;
+      --card: #111b30;
+      --card-2: #0c1424;
+      --border: #223354;
+      --accent: #2563eb;
+      --gold: #f59e0b;
+      --green: #10b981;
+      --danger: #f87171;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 16px; max-width: 980px; margin: 0 auto; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 14px; }
+    h1, h2, h3 { margin-bottom: 10px; font-weight: 700; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .field { margin-bottom: 12px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--card-2); color: var(--text); font-size: 14px;
+    }
+    button {
+      background: var(--accent); color: #fff; border: none; padding: 10px 15px;
+      border-radius: 9px; font-weight: 600; cursor: pointer; font-size: 13px;
+    }
+    button.gold { background: var(--gold); color: #070d19; }
+    button.outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    .kpi { background: var(--card-2); border: 1px solid var(--border); border-radius: 11px; padding: 13px; }
+    .kpi span { font-size: 12px; color: var(--muted); }
+    .kpi strong { display: block; font-size: 22px; margin-top: 4px; }
+    .bar { height: 6px; background: #1e293b; border-radius: 99px; margin-top: 8px; overflow: hidden; }
+    .bar > div { height: 100%; background: var(--green); transition: width 0.25s ease; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tabs button.active { background: var(--gold); color: #070d19; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .badge { display: inline-block; font-size: 11px; padding: 3px 9px; border-radius: 99px; background: #1e293b; color: var(--gold); margin-left: 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 9px 7px; text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+    .table-wrap { overflow-x: auto; }
+    .hidden { display: none !important; }
+    .msg { font-size: 13px; margin-top: 8px; color: var(--green); }
+    .err { color: var(--danger); }
+    .ann-item { padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .ann-item:last-child { border-bottom: none; }
+    .toast {
+      position: fixed; bottom: 18px; right: 18px; background: #0f172a; border: 1px solid var(--gold);
+      color: var(--text); padding: 10px 14px; border-radius: 10px; font-size: 13px; z-index: 999;
+    }
   </style>
 </head>
 <body>
-  <!-- LOGIN -->
-  <div id="loginView" class="card" style="max-width:400px;margin:48px auto;">
+  <!-- LOGIN VIEW (Clean: no ID/PIN examples) -->
+  <div id="loginView" class="card" style="max-width:410px;margin:52px auto;">
     <h2 style="text-align:center;">TRUE WIN APP</h2>
-    <p style="text-align:center;color:var(--muted);font-size:13px;margin-bottom:18px;">Advisor & Leader Portal</p>
-    <div class="field"><label>Advisor / Leader ID</label><input id="loginId" placeholder="Enter ID" autocomplete="username" /></div>
-    <div class="field"><label>Security PIN</label><input id="loginPin" type="password" placeholder="Enter PIN" autocomplete="current-password" /></div>
-    <button style="width:100%;" onclick="login()">Sign In</button>
+    <p class="muted" style="text-align:center;margin-bottom:18px;" data-i18n="subtitle">Advisor & Leader Portal</p>
+    <div class="field">
+      <label data-i18n="idLabel">Advisor / Leader ID</label>
+      <input id="loginId" autocomplete="username" />
+    </div>
+    <div class="field">
+      <label data-i18n="pinLabel">Security PIN</label>
+      <input id="loginPin" type="password" autocomplete="current-password" />
+    </div>
+    <button id="loginBtn" style="width:100%;" onclick="login()" data-i18n="signIn">Sign In</button>
     <div id="loginErr" class="msg err"></div>
   </div>
 
-  <!-- APP -->
+  <!-- APP VIEW -->
   <div id="appView" class="hidden">
     <div class="topbar">
       <div>
         <strong id="userName"></strong>
         <span id="userRole" class="badge"></span>
       </div>
-      <div style="display:flex;gap:8px;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="outline" onclick="toggleLang()" id="langBtn">සිංහල</button>
+        <button class="outline" onclick="copyShareSummary()">Copy WA</button>
         <button class="outline" onclick="loadDashboard()">Refresh</button>
         <button class="outline" onclick="logout()">Logout</button>
       </div>
     </div>
 
     <div class="tabs">
-      <button class="active" onclick="showTab('dash', this)">Dashboard</button>
-      <button onclick="showTab('crm', this)">Add Activity</button>
-      <button onclick="showTab('book', this)">Leader Bookings</button>
+      <button class="active" onclick="showTab('dash', this)" data-i18n="tabDash">Dashboard</button>
+      <button onclick="showTab('crm', this)" data-i18n="tabCrm">Activity & Leads</button>
+      <button onclick="showTab('policy', this)" data-i18n="tabPolicy">Policy Entry</button>
+      <button onclick="showTab('book', this)" data-i18n="tabBook">Bookings</button>
       <button id="leaderTabBtn" class="hidden" onclick="showTab('leader', this)">Leader Panel (ORC)</button>
     </div>
 
     <!-- DASHBOARD -->
     <div id="tab-dash">
       <div class="card">
-        <h3>Today's 5-3-2 Target (<span id="todayDate"></span>)</h3>
+        <h3><span data-i18n="targetTitle">Daily 5-3-2 Target</span> (<span id="todayDate"></span>)</h3>
         <div class="grid">
-          <div class="kpi"><span>Visits (Target: 5)</span><strong id="kpiVisits">0 / 5</strong><div class="bar"><div id="barVisits" style="width:0%"></div></div></div>
-          <div class="kpi"><span>FNA (Target: 3)</span><strong id="kpiFna">0 / 3</strong><div class="bar"><div id="barFna" style="width:0%"></div></div></div>
-          <div class="kpi"><span>Quotations (Target: 2)</span><strong id="kpiQuotes">0 / 2</strong><div class="bar"><div id="barQuotes" style="width:0%"></div></div></div>
+          <div class="kpi">
+            <span>Visits (Target: 5)</span>
+            <strong id="kpiVisits">0 / 5</strong>
+            <div class="bar"><div id="barVisits" style="width:0%"></div></div>
+          </div>
+          <div class="kpi">
+            <span>FNA (Target: 3)</span>
+            <strong id="kpiFna">0 / 3</strong>
+            <div class="bar"><div id="barFna" style="width:0%"></div></div>
+          </div>
+          <div class="kpi">
+            <span>Quotations (Target: 2)</span>
+            <strong id="kpiQuotes">0 / 2</strong>
+            <div class="bar"><div id="barQuotes" style="width:0%"></div></div>
+          </div>
         </div>
       </div>
 
       <div class="card">
-        <h3>Announcements</h3>
+        <h3 data-i18n="annTitle">Announcements</h3>
         <div id="annList"></div>
       </div>
 
       <div class="card">
-        <h3>Recent CRM Activities</h3>
-        <div style="overflow-x:auto;"><table><thead><tr><th>Date</th><th>Client</th><th>Type</th><th>Location</th><th>Notes</th></tr></thead><tbody id="actTable"></tbody></table></div>
+        <h3 data-i18n="actTitle">Recent CRM Activities</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Date</th><th>Advisor</th><th>Client</th><th>Type</th><th>Location</th><th>Notes</th></tr></thead>
+            <tbody id="actTable"></tbody>
+          </table>
+        </div>
       </div>
     </div>
 
-    <!-- ADD ACTIVITY -->
+    <!-- ACTIVITY & LEADS -->
     <div id="tab-crm" class="hidden">
       <div class="card">
         <h3>Log Daily Activity</h3>
         <div class="grid">
           <div class="field"><label>Client Name</label><input id="cName" /></div>
-          <div class="field"><label>Phone</label><input id="cPhone" /></div>
+          <div class="field"><label>Client Phone</label><input id="cPhone" /></div>
           <div class="field"><label>Location</label><input id="cLoc" /></div>
-          <div class="field"><label>Activity Type</label>
-            <select id="cType"><option>New Visit</option><option>FNA</option><option>Quotation</option><option>Follow Up</option><option>Closing</option></select>
+          <div class="field">
+            <label>Activity Type</label>
+            <select id="cType">
+              <option>New Visit</option>
+              <option>FNA</option>
+              <option>Quotation</option>
+              <option>Follow Up</option>
+              <option>Closing</option>
+            </select>
           </div>
           <div class="field"><label>Next Appointment</label><input id="cNext" type="date" /></div>
         </div>
         <div class="field"><label>Notes</label><textarea id="cNotes" rows="2"></textarea></div>
         <button onclick="saveActivity()">Save Activity</button>
         <div id="crmMsg" class="msg"></div>
+      </div>
+
+      <div class="card">
+        <h3>Quick Lead Status Update</h3>
+        <div class="grid">
+          <div class="field"><label>Client Name</label><input id="lName" /></div>
+          <div class="field"><label>Client Phone</label><input id="lPhone" /></div>
+          <div class="field"><label>Called</label><select id="lCalled"><option value="true">TRUE</option><option value="false">FALSE</option></select></div>
+          <div class="field"><label>Quoted</label><select id="lQuoted"><option value="true">TRUE</option><option value="false">FALSE</option></select></div>
+        </div>
+        <button onclick="saveLeadStatus()">Update Lead Status</button>
+        <div id="leadMsg" class="msg"></div>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table>
+            <thead><tr><th>Advisor</th><th>Client</th><th>Phone</th><th>Called</th><th>Quoted</th><th>Updated</th></tr></thead>
+            <tbody id="leadTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- POLICY ENTRY -->
+    <div id="tab-policy" class="hidden">
+      <div class="card">
+        <h3>Submit Policy Entry</h3>
+        <div class="grid">
+          <div class="field"><label>Month (YYYY-MM)</label><input id="pMonth" placeholder="2027-01" /></div>
+          <div class="field"><label>Client Name</label><input id="pClient" /></div>
+          <div class="field">
+            <label>Product</label>
+            <select id="pProd">
+              <option>Privileged Life</option>
+              <option>Privileged Fast</option>
+              <option>Privileged Protect</option>
+              <option>Privileged Legacy</option>
+              <option>FD / Single Premium</option>
+            </select>
+          </div>
+          <div class="field"><label>Premium (LKR)</label><input id="pPrem" type="number" /></div>
+          <div class="field"><label>Frequency</label><select id="pFreq"><option>Annual</option><option>Semi-Annual</option><option>Quarterly</option><option>Monthly</option><option>Single</option></select></div>
+          <div class="field"><label>Type</label><select id="pType"><option>FP</option><option>FYP_New</option><option>FYP_Old</option></select></div>
+        </div>
+        <div class="field"><label>Notes</label><input id="pNotes" /></div>
+        <button onclick="savePolicy()">Save Policy</button>
+        <div id="policyMsg" class="msg"></div>
       </div>
     </div>
 
@@ -113,25 +216,41 @@
         <h3>Book / Block Leader Time Slot</h3>
         <div class="grid">
           <div class="field"><label>Date</label><input id="bDate" type="date" /></div>
-          <div class="field"><label>Time Slot</label>
-            <select id="bSlot"><option>09:00 AM - 11:00 AM</option><option>11:30 AM - 01:30 PM</option><option>02:30 PM - 04:30 PM</option><option>05:00 PM - 07:00 PM</option></select>
+          <div class="field">
+            <label>Time Slot</label>
+            <select id="bSlot">
+              <option>09:00 AM - 11:00 AM</option>
+              <option>11:30 AM - 01:30 PM</option>
+              <option>02:30 PM - 04:30 PM</option>
+              <option>05:00 PM - 07:00 PM</option>
+            </select>
           </div>
           <div class="field"><label>Client / Reason</label><input id="bClient" /></div>
           <div class="field"><label>Location</label><input id="bLoc" /></div>
-          <div class="field"><label>Purpose</label>
-            <select id="bPurp"><option>Joint Visit / Closing</option><option>FNA Support</option><option>Blocked</option></select>
+          <div class="field">
+            <label>Purpose</label>
+            <select id="bPurp">
+              <option>Joint Visit / Closing</option>
+              <option>FNA Support</option>
+              <option>Blocked</option>
+            </select>
           </div>
         </div>
         <button onclick="saveBooking()">Submit Booking</button>
         <div id="bookMsg" class="msg"></div>
       </div>
       <div class="card">
-        <h3>Schedule</h3>
-        <div style="overflow-x:auto;"><table><thead><tr><th>Date</th><th>Slot</th><th>Advisor</th><th>Client</th><th>Status</th></tr></thead><tbody id="bookTable"></tbody></table></div>
+        <h3>Bookings & Blocked Slots</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Date</th><th>Slot</th><th>Advisor</th><th>Client</th><th>Location</th><th>Purpose</th><th>Status</th></tr></thead>
+            <tbody id="bookTable"></tbody>
+          </table>
+        </div>
       </div>
     </div>
 
-    <!-- LEADER ONLY -->
+    <!-- LEADER ONLY (STRICT ROLE GATED) -->
     <div id="tab-leader" class="hidden">
       <div class="card">
         <h3>Leader Command Center (Private — 25% ORC)</h3>
@@ -139,138 +258,264 @@
           <div class="kpi"><span>Team Commission Pool</span><strong id="orcPool">LKR 0</strong></div>
           <div class="kpi"><span>Manager 25% ORC</span><strong id="orcVal" style="color:var(--gold);">LKR 0</strong></div>
         </div>
-        <div style="overflow-x:auto;margin-top:12px;"><table><thead><tr><th>Advisor</th><th>Visits</th><th>FNA</th><th>Quotes</th><th>NOP</th><th>FP (LKR)</th><th>25% ORC</th></tr></thead><tbody id="teamTable"></tbody></table></div>
+        <div class="table-wrap" style="margin-top:12px;">
+          <table>
+            <thead><tr><th>Advisor</th><th>Visits</th><th>FNA</th><th>Quotes</th><th>NOP</th><th>FP (LKR)</th><th>25% ORC</th></tr></thead>
+            <tbody id="teamTable"></tbody>
+          </table>
+        </div>
       </div>
+
       <div class="card">
-        <h3>Post Team Announcement</h3>
+        <h3>Publish Announcement</h3>
         <div class="grid">
           <div class="field"><label>Category</label><select id="aCat"><option>Update</option><option>Urgent</option><option>Motivation</option></select></div>
           <div class="field"><label>Title</label><input id="aTitle" /></div>
         </div>
         <div class="field"><label>Message</label><textarea id="aMsg" rows="2"></textarea></div>
-        <button class="gold" onclick="saveAnn()">Publish</button>
+        <button class="gold" onclick="saveAnnouncement()">Publish</button>
         <div id="annMsg" class="msg"></div>
       </div>
     </div>
   </div>
 
-<script>
-const API_URL = "https://script.google.com/macros/s/AKfycbzaE3JTrInfksX9-cIbDpClbNlk8K70W9SI-QcoZbv2wAQSIO7TuEaR1ujqKGh5hT-3AQ/exec";
-let creds = { id:"", pin:"" };
+  <div id="toast" class="toast hidden"></div>
 
-async function api(payload) {
-  const res = await fetch(API_URL, {
-    method: "POST",
-    body: JSON.stringify(payload)
-  });
-  return res.json();
-}
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbzaE3JTrInfksX9-cIbDpClbNlk8K70W9SI-QcoZbv2wAQSIO7TuEaR1ujqKGh5hT-3AQ/exec";
+    let creds = { id: "", pin: "" };
+    let curLang = "en";
 
-async function login() {
-  creds.id = document.getElementById("loginId").value.trim();
-  creds.pin = document.getElementById("loginPin").value.trim();
-  document.getElementById("loginErr").textContent = "";
-  const data = await api({ action:"login", id:creds.id, pin:creds.pin });
-  if (!data.ok) {
-    document.getElementById("loginErr").textContent = data.error || "Login failed";
-    return;
-  }
-  document.getElementById("loginView").classList.add("hidden");
-  document.getElementById("appView").classList.remove("hidden");
-  loadDashboard();
-}
+    const I18N = {
+      en: {
+        subtitle: "Advisor & Leader Portal",
+        idLabel: "Advisor / Leader ID",
+        pinLabel: "Security PIN",
+        signIn: "Sign In",
+        btn: "සිංහල",
+        tabDash: "Dashboard",
+        tabCrm: "Activity & Leads",
+        tabPolicy: "Policy Entry",
+        tabBook: "Bookings",
+        targetTitle: "Daily 5-3-2 Target",
+        annTitle: "Announcements",
+        actTitle: "Recent CRM Activities"
+      },
+      si: {
+        subtitle: "උපදේශක සහ නායක පුවරුව",
+        idLabel: "උපදේශක / නායක ID",
+        pinLabel: "ආරක්ෂක PIN",
+        signIn: "ඇතුළු වන්න",
+        btn: "English",
+        tabDash: "උපකරණ පුවරුව",
+        tabCrm: "ක්‍රියාකාරකම් සහ Leads",
+        tabPolicy: "Policy ඇතුළත් කිරීම",
+        tabBook: "Bookings",
+        targetTitle: "දිනපතා 5-3-2 ඉලක්කය",
+        annTitle: "දැන්වීම්",
+        actTitle: "මෑත CRM ක්‍රියාකාරකම්"
+      }
+    };
 
-function logout() {
-  creds = { id:"", pin:"" };
-  document.getElementById("loginPin").value = "";
-  document.getElementById("appView").classList.add("hidden");
-  document.getElementById("loginView").classList.remove("hidden");
-}
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+    }
 
-function showTab(name, btn) {
-  ["dash","crm","book","leader"].forEach(t => document.getElementById("tab-"+t).classList.add("hidden"));
-  document.getElementById("tab-"+name).classList.remove("hidden");
-  document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-}
+    function toggleLang() {
+      curLang = curLang === "en" ? "si" : "en";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[curLang][key]) el.textContent = I18N[curLang][key];
+      });
+      document.getElementById("langBtn").textContent = I18N[curLang].btn;
+    }
 
-async function loadDashboard() {
-  const d = await api({ action:"getDashboard", id:creds.id, pin:creds.pin });
-  if (!d.ok) return;
-  document.getElementById("userName").textContent = d.user.name;
-  document.getElementById("userRole").textContent = d.user.role;
-  document.getElementById("todayDate").textContent = d.today;
+    async function api(payload) {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        body: JSON.stringify(payload)
+      });
+      return res.json();
+    }
 
-  const s = d.myStats;
-  document.getElementById("kpiVisits").textContent = `${s.todayVisits} / 5`;
-  document.getElementById("barVisits").style.width = `${Math.min(100, s.todayVisits*20)}%`;
-  document.getElementById("kpiFna").textContent = `${s.todayFNA} / 3`;
-  document.getElementById("barFna").style.width = `${Math.min(100, s.todayFNA*33.3)}%`;
-  document.getElementById("kpiQuotes").textContent = `${s.todayQuotes} / 2`;
-  document.getElementById("barQuotes").style.width = `${Math.min(100, s.todayQuotes*50)}%`;
+    async function login() {
+      creds.id = document.getElementById("loginId").value.trim();
+      creds.pin = document.getElementById("loginPin").value.trim();
+      const errEl = document.getElementById("loginErr");
+      errEl.textContent = "";
+      const btn = document.getElementById("loginBtn");
+      btn.disabled = true;
+      try {
+        const data = await api({ action: "login", id: creds.id, pin: creds.pin });
+        if (!data.ok) {
+          errEl.textContent = data.error || "Login failed";
+          return;
+        }
+        document.getElementById("loginView").classList.add("hidden");
+        document.getElementById("appView").classList.remove("hidden");
+        await loadDashboard();
+      } catch (e) {
+        errEl.textContent = "Network error: " + e.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
 
-  document.getElementById("annList").innerHTML = d.announcements.map(a =>
-    `<div style="padding:8px 0;border-bottom:1px solid var(--border);"><span class="badge">${a.Category}</span> <strong>${a.Title}</strong><p style="font-size:13px;color:var(--muted);margin-top:4px;">${a.Message || ""}</p></div>`
-  ).join("");
+    function logout() {
+      creds = { id: "", pin: "" };
+      document.getElementById("loginPin").value = "";
+      document.getElementById("leaderTabBtn").classList.add("hidden");
+      document.getElementById("tab-leader").classList.add("hidden");
+      document.getElementById("appView").classList.add("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
+    }
 
-  document.getElementById("actTable").innerHTML = d.activities.map(r =>
-    `<tr><td>${String(r.Date).slice(0,10)}</td><td>${r.Client_Name}</td><td>${r.Activity_Type}</td><td>${r.Location}</td><td>${r.Notes}</td></tr>`
-  ).join("");
+    function showTab(name, btn) {
+      ["dash", "crm", "policy", "book", "leader"].forEach(t => {
+        document.getElementById("tab-" + t).classList.add("hidden");
+      });
+      document.getElementById("tab-" + name).classList.remove("hidden");
+      document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
 
-  document.getElementById("bookTable").innerHTML = d.bookings.map(b =>
-    `<tr><td>${String(b.Date).slice(0,10)}</td><td>${b.Time_Slot}</td><td>${b.Advisor_Name}</td><td>${b.Client_Name}</td><td>${b.Status}</td></tr>`
-  ).join("");
+    function esc(v) {
+      return String(v === null || v === undefined ? "" : v)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
 
-  // Strict Role Gating
-  if (d.leaderPanel) {
-    document.getElementById("leaderTabBtn").classList.remove("hidden");
-    document.getElementById("orcPool").textContent = "LKR " + Math.round(d.leaderPanel.totalCommissionPool).toLocaleString();
-    document.getElementById("orcVal").textContent = "LKR " + Math.round(d.leaderPanel.managerORC25).toLocaleString();
-    document.getElementById("teamTable").innerHTML = d.leaderPanel.teamSummary.map(t =>
-      `<tr><td>${t.name}</td><td>${t.visits}</td><td>${t.fna}</td><td>${t.quotes}</td><td>${t.nop}</td><td>${Math.round(t.fp).toLocaleString()}</td><td>${Math.round(t.orc25).toLocaleString()}</td></tr>`
-    ).join("");
-  } else {
-    document.getElementById("leaderTabBtn").classList.add("hidden");
-  }
-}
+    async function loadDashboard() {
+      const d = await api({ action: "getDashboard", id: creds.id, pin: creds.pin });
+      if (!d.ok) {
+        toast(d.error || "Failed to load");
+        return;
+      }
+      document.getElementById("userName").textContent = d.user.name;
+      document.getElementById("userRole").textContent = d.user.role;
+      document.getElementById("todayDate").textContent = d.today;
 
-async function saveActivity() {
-  const res = await api({
-    action:"addActivity", id:creds.id, pin:creds.pin,
-    clientName:document.getElementById("cName").value,
-    clientPhone:document.getElementById("cPhone").value,
-    location:document.getElementById("cLoc").value,
-    activityType:document.getElementById("cType").value,
-    nextAppointment:document.getElementById("cNext").value,
-    notes:document.getElementById("cNotes").value
-  });
-  document.getElementById("crmMsg").textContent = res.ok ? "Saved!" : res.error;
-  if (res.ok) loadDashboard();
-}
+      const s = d.myStats || {};
+      const v = Number(s.todayVisits || 0);
+      const f = Number(s.todayFNA || 0);
+      const q = Number(s.todayQuotes || 0);
+      document.getElementById("kpiVisits").textContent = `${v} / 5`;
+      document.getElementById("barVisits").style.width = `${Math.min(100, v * 20)}%`;
+      document.getElementById("kpiFna").textContent = `${f} / 3`;
+      document.getElementById("barFna").style.width = `${Math.min(100, (f / 3) * 100)}%`;
+      document.getElementById("kpiQuotes").textContent = `${q} / 2`;
+      document.getElementById("barQuotes").style.width = `${Math.min(100, q * 50)}%`;
 
-async function saveBooking() {
-  const res = await api({
-    action:"addBooking", id:creds.id, pin:creds.pin,
-    date:document.getElementById("bDate").value,
-    timeSlot:document.getElementById("bSlot").value,
-    clientName:document.getElementById("bClient").value,
-    location:document.getElementById("bLoc").value,
-    purpose:document.getElementById("bPurp").value
-  });
-  document.getElementById("bookMsg").textContent = res.ok ? "Booked!" : res.error;
-  if (res.ok) loadDashboard();
-}
+      document.getElementById("annList").innerHTML = (d.announcements || []).map(a =>
+        `<div class="ann-item"><span class="badge">${esc(a.Category)}</span> <strong>${esc(a.Title)}</strong><p class="muted" style="margin-top:4px;">${esc(a.Message)}</p></div>`
+      ).join("") || `<p class="muted">No announcements.</p>`;
 
-async function saveAnn() {
-  const res = await api({
-    action:"addAnnouncement", id:creds.id, pin:creds.pin,
-    category:document.getElementById("aCat").value,
-    title:document.getElementById("aTitle").value,
-    message:document.getElementById("aMsg").value
-  });
-  document.getElementById("annMsg").textContent = res.ok ? "Published!" : res.error;
-  if (res.ok) loadDashboard();
-}
-</script>
+      document.getElementById("actTable").innerHTML = (d.activities || []).map(r =>
+        `<tr><td>${esc(String(r.Date || "").slice(0, 10))}</td><td>${esc(r.Advisor_Name)}</td><td>${esc(r.Client_Name)}</td><td>${esc(r.Activity_Type)}</td><td>${esc(r.Location)}</td><td>${esc(r.Notes)}</td></tr>`
+      ).join("");
+
+      document.getElementById("leadTable").innerHTML = (d.leads || []).map(l =>
+        `<tr><td>${esc(l.Advisor_ID)}</td><td>${esc(l.Client_Name)}</td><td>${esc(l.Client_Phone)}</td><td>${esc(l.Called)}</td><td>${esc(l.Quoted)}</td><td>${esc(String(l.Updated_At || "").slice(0, 16))}</td></tr>`
+      ).join("");
+
+      document.getElementById("bookTable").innerHTML = (d.bookings || []).map(b =>
+        `<tr><td>${esc(String(b.Date || "").slice(0, 10))}</td><td>${esc(b.Time_Slot)}</td><td>${esc(b.Advisor_Name)}</td><td>${esc(b.Client_Name)}</td><td>${esc(b.Location)}</td><td>${esc(b.Purpose)}</td><td>${esc(b.Status)}</td></tr>`
+      ).join("");
+
+      const leaderBtn = document.getElementById("leaderTabBtn");
+      if (d.user.role === "Leader" && d.leaderPanel) {
+        leaderBtn.classList.remove("hidden");
+        document.getElementById("orcPool").textContent = "LKR " + Math.round(d.leaderPanel.totalCommissionPool).toLocaleString();
+        document.getElementById("orcVal").textContent = "LKR " + Math.round(d.leaderPanel.managerORC25).toLocaleString();
+        document.getElementById("teamTable").innerHTML = (d.leaderPanel.team || []).map(t =>
+          `<tr><td>${esc(t.name)}</td><td>${t.visits}</td><td>${t.fna}</td><td>${t.quotes}</td><td>${t.nop}</td><td>${Math.round(t.fp).toLocaleString()}</td><td>${Math.round(t.orc25).toLocaleString()}</td></tr>`
+        ).join("");
+      } else {
+        leaderBtn.classList.add("hidden");
+        document.getElementById("tab-leader").classList.add("hidden");
+        document.getElementById("teamTable").innerHTML = "";
+        document.getElementById("orcPool").textContent = "LKR 0";
+        document.getElementById("orcVal").textContent = "LKR 0";
+      }
+    }
+
+    async function saveActivity() {
+      const res = await api({
+        action: "addActivity", id: creds.id, pin: creds.pin,
+        clientName: document.getElementById("cName").value,
+        clientPhone: document.getElementById("cPhone").value,
+        location: document.getElementById("cLoc").value,
+        activityType: document.getElementById("cType").value,
+        nextAppointment: document.getElementById("cNext").value,
+        notes: document.getElementById("cNotes").value
+      });
+      document.getElementById("crmMsg").textContent = res.ok ? "Saved!" : (res.error || "Error");
+      if (res.ok) { toast("Activity saved"); loadDashboard(); }
+    }
+
+    async function saveLeadStatus() {
+      const res = await api({
+        action: "updateLeadStatus", id: creds.id, pin: creds.pin,
+        clientName: document.getElementById("lName").value,
+        clientPhone: document.getElementById("lPhone").value,
+        called: document.getElementById("lCalled").value === "true",
+        quoted: document.getElementById("lQuoted").value === "true"
+      });
+      document.getElementById("leadMsg").textContent = res.ok ? (res.updated ? "Updated!" : "Added!") : (res.error || "Error");
+      if (res.ok) { toast("Lead status synced"); loadDashboard(); }
+    }
+
+    async function savePolicy() {
+      const res = await api({
+        action: "addPolicy", id: creds.id, pin: creds.pin,
+        month: document.getElementById("pMonth").value,
+        clientName: document.getElementById("pClient").value,
+        product: document.getElementById("pProd").value,
+        premium: document.getElementById("pPrem").value,
+        freq: document.getElementById("pFreq").value,
+        type: document.getElementById("pType").value,
+        notes: document.getElementById("pNotes").value
+      });
+      document.getElementById("policyMsg").textContent = res.ok ? `Saved (${res.policyId})` : (res.error || "Error");
+      if (res.ok) { toast("Policy saved"); loadDashboard(); }
+    }
+
+    async function saveBooking() {
+      const res = await api({
+        action: "addBooking", id: creds.id, pin: creds.pin,
+        date: document.getElementById("bDate").value,
+        timeSlot: document.getElementById("bSlot").value,
+        clientName: document.getElementById("bClient").value,
+        location: document.getElementById("bLoc").value,
+        purpose: document.getElementById("bPurp").value
+      });
+      document.getElementById("bookMsg").textContent = res.ok ? `Booked (${res.bookingId})` : (res.error || "Error");
+      if (res.ok) { toast("Booking saved"); loadDashboard(); }
+    }
+
+    async function saveAnnouncement() {
+      const res = await api({
+        action: "addAnnouncement", id: creds.id, pin: creds.pin,
+        category: document.getElementById("aCat").value,
+        title: document.getElementById("aTitle").value,
+        message: document.getElementById("aMsg").value
+      });
+      document.getElementById("annMsg").textContent = res.ok ? "Published!" : (res.error || "Error");
+      if (res.ok) { toast("Announcement published"); loadDashboard(); }
+    }
+
+    function copyShareSummary() {
+      const name = document.getElementById("userName").textContent || "";
+      const v = document.getElementById("kpiVisits").textContent || "0 / 5";
+      const f = document.getElementById("kpiFna").textContent || "0 / 3";
+      const q = document.getElementById("kpiQuotes").textContent || "0 / 2";
+      const text = `TRUE WIN APP — 5-3-2 Update\n${name}\nVisits: ${v} | FNA: ${f} | Quotes: ${q}`;
+      navigator.clipboard?.writeText(text);
+      toast("WhatsApp summary copied");
+    }
+  </script>
 </body>
 </html>
