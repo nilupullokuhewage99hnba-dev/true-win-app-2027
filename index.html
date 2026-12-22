@@ -9,23 +9,13 @@
   <link rel="apple-touch-icon" href="https://i.ibb.co/tP1p5Rwq/IMG-20261201-WA0000.jpg" />
   <style>
     :root {
-      --blue: #0b3c91;
-      --blue-2: #1d63dc;
-      --yellow: #facc15;
-      --yellow-soft: #fef9c3;
-      --white: #ffffff;
-      --bg: #f1f5f9;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
-      --green: #15803d;
-      --red: #b91c1c;
+      --blue: #0b3c91; --blue-2: #1d63dc; --yellow: #facc15; --yellow-soft: #fef9c3;
+      --white: #ffffff; --bg: #f1f5f9; --text: #0f172a; --muted: #475569;
+      --border: #cbd5e1; --green: #15803d; --red: #b91c1c;
     }
     * { box-sizing: border-box; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); }
     .hidden { display: none !important; }
-
-    /* Login */
     .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; background: linear-gradient(135deg, var(--blue) 0%, #1e3a8a 60%, #ca8a04 100%); }
     .login-card { width: 100%; max-width: 420px; background: var(--white); border-radius: 20px; padding: 28px; box-shadow: 0 20px 50px rgba(0,0,0,.25); border-top: 6px solid var(--yellow); text-align: center; }
     .logo-lg { width: 96px; height: 96px; object-fit: cover; border-radius: 20px; border: 3px solid var(--yellow); margin: 0 auto 12px; display: block; }
@@ -36,17 +26,15 @@
     .btn-primary { background: var(--blue); color: var(--white); width: 100%; }
     .btn-yellow { background: var(--yellow); color: var(--text); }
     .btn-wa { background: #16a34a; color: var(--white); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
-
-    /* App Shell */
     header { background: var(--blue); color: var(--white); padding: 12px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 4px solid var(--yellow); position: sticky; top: 0; z-index: 20; }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand img { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; border: 2px solid var(--yellow); }
-    .container { max-width: 1120px; margin: 16px auto; padding: 0 14px; }
-    .motivate { background: var(--yellow-soft); border-left: 6px solid var(--yellow); border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; font-weight: 600; color: var(--text); }
+    .container { max-width: 1140px; margin: 16px auto; padding: 0 14px; }
+    .motivate { background: var(--yellow-soft); border-left: 6px solid var(--yellow); border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; font-weight: 600; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
     @media (max-width: 760px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
     .card { background: var(--white); border-radius: 14px; padding: 16px; border: 1px solid var(--border); margin-bottom: 14px; }
-    .kpi-val { font-size: 24px; font-weight: 800; color: var(--blue); }
+    .kpi-val { font-size: 22px; font-weight: 800; color: var(--blue); }
     .bar { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
     .bar > div { height: 100%; background: linear-gradient(90deg, var(--blue-2), var(--yellow)); }
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
@@ -59,7 +47,7 @@
     .on { background: var(--green); color: #fff; }
     .off { background: #e2e8f0; color: var(--text); }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
-    .cal-day { border: 1px solid var(--border); border-radius: 10px; padding: 8px; min-height: 74px; background: #fff; font-size: 12px; }
+    .cal-day { border: 1px solid var(--border); border-radius: 10px; padding: 8px; min-height: 70px; background: #fff; font-size: 12px; }
     .cal-day.blocked { background: #fee2e2; border-color: var(--red); }
     .cal-day.booked { background: var(--yellow-soft); border-color: #ca8a04; }
     .row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -69,7 +57,6 @@
   </style>
 </head>
 <body>
-  <!-- LOGIN -->
   <div id="loginView" class="login-wrap">
     <div class="login-card">
       <img class="logo-lg" src="https://i.ibb.co/tP1p5Rwq/IMG-20261201-WA0000.jpg" alt="TRUE WIN APP Logo" />
@@ -82,7 +69,6 @@
     </div>
   </div>
 
-  <!-- MAIN APP -->
   <div id="appView" class="hidden">
     <header>
       <div class="brand">
@@ -102,43 +88,43 @@
     <div class="container">
       <div id="motivationBanner" class="motivate"></div>
 
-      <!-- KPIs -->
+      <!-- Main Dashboard KPIs -->
       <div class="grid-4">
         <div class="card">
-          <div style="font-size:11px;color:var(--muted);font-weight:700;">DAILY LEADS (TARGET 5)</div>
-          <div id="kpiLeads" class="kpi-val">0 / 5</div>
-          <div class="bar"><div id="barLeads" style="width:0%"></div></div>
+          <div style="font-size:11px;color:var(--muted);font-weight:700;">DAILY LEADS (5) / FNA (3) / QUOTE (2)</div>
+          <div id="kpiDaily" class="kpi-val">0/5 • 0/3 • 0/2</div>
+          <div class="bar"><div id="barDaily" style="width:0%"></div></div>
         </div>
         <div class="card">
-          <div style="font-size:11px;color:var(--muted);font-weight:700;">DAILY FNA (TARGET 3)</div>
-          <div id="kpiFna" class="kpi-val">0 / 3</div>
-          <div class="bar"><div id="barFna" style="width:0%"></div></div>
+          <div style="font-size:11px;color:var(--muted);font-weight:700;">MONTHLY TARGET (MIN 3 NOP / 75K FP)</div>
+          <div id="kpiMonthly" class="kpi-val">0 NOP • LKR 0</div>
+          <div id="kpiAllowance" style="font-size:12px;color:var(--blue);font-weight:700;margin-top:4px;">Allowance: LKR 0</div>
         </div>
         <div class="card">
-          <div style="font-size:11px;color:var(--muted);font-weight:700;">DAILY QUOTES (TARGET 2)</div>
-          <div id="kpiQuotes" class="kpi-val">0 / 2</div>
-          <div class="bar"><div id="barQuotes" style="width:0%"></div></div>
+          <div style="font-size:11px;color:var(--muted);font-weight:700;">LIVE COMMISSION</div>
+          <div id="kpiComm" class="kpi-val" style="color:var(--green);">LKR 0</div>
+          <div style="font-size:11px;color:var(--muted);">Product-rule based</div>
         </div>
         <div class="card">
-          <div style="font-size:11px;color:var(--muted);font-weight:700;">MONTHLY (MIN 3 NOP / 75K FP)</div>
-          <div id="kpiMonthly" class="kpi-val" style="font-size:17px;">0 NOP • LKR 0</div>
-          <div id="kpiComm" style="font-size:12px;color:var(--green);font-weight:700;margin-top:4px;">Est. Comm: LKR 0</div>
+          <div style="font-size:11px;color:var(--muted);font-weight:700;">LEADS STATUS</div>
+          <div id="kpiLeadsSplit" class="kpi-val" style="font-size:16px;">0 Called • 0 Quoted</div>
+          <div id="kpiPending" style="font-size:12px;color:var(--red);font-weight:700;margin-top:4px;">0 Pending</div>
         </div>
       </div>
 
-      <!-- Navigation Tabs -->
+      <!-- Options Tabs -->
       <div class="tabs">
-        <button class="tab active" onclick="switchTab('activity', this)">Daily 5/3/2 & Policy</button>
-        <button class="tab" onclick="switchTab('leads', this)">Leads (Called/Quoted/Pending)</button>
-        <button class="tab" onclick="switchTab('calendar', this)">Month Calendar & Leader Booking</button>
-        <button class="tab" onclick="switchTab('announcements', this)">Team Notices</button>
-        <button id="leaderTab" class="tab hidden" onclick="switchTab('leader', this)">Leader Control</button>
+        <button class="tab active" onclick="switchTab('dashboard', this)">Dashboard & Policy</button>
+        <button class="tab" onclick="switchTab('leads', this)">Leads (Called / Quoted)</button>
+        <button class="tab" onclick="switchTab('bookings', this)">Bookings & Calendar</button>
+        <button class="tab" onclick="switchTab('notices', this)">Notices</button>
+        <button id="leaderTab" class="tab hidden" onclick="switchTab('leader', this)">Leader & 25% ORC</button>
       </div>
 
       <div id="toast" class="ok" style="margin-bottom:8px;"></div>
 
-      <!-- TAB 1: DAILY & POLICY -->
-      <div id="tab-activity" class="row-2">
+      <!-- TAB 1: DASHBOARD & POLICY -->
+      <div id="tab-dashboard" class="row-2">
         <div class="card">
           <h3 style="margin-top:0;color:var(--blue);">Log Daily Activity (5 / 3 / 2)</h3>
           <div class="field"><label>Type</label>
@@ -152,43 +138,55 @@
           <div class="field"><label>Phone</label><input id="actPhone" placeholder="07X..." /></div>
           <div class="field"><label>Location</label><input id="actLocation" placeholder="Deniyaya / Kotapola" /></div>
           <div class="field"><label>Notes</label><input id="actNotes" placeholder="Follow-up note" /></div>
-          <button class="btn btn-primary" onclick="submitActivity()">Save Activity</button>
+          <button class="btn btn-primary" onclick="submitActivity()">Save Activity & Update Target</button>
         </div>
 
         <div class="card">
-          <h3 style="margin-top:0;color:var(--blue);">Enter Policy (Live Commission)</h3>
+          <h3 style="margin-top:0;color:var(--blue);">Enter Policy (Exact Product Commission)</h3>
           <div class="field"><label>Client Name</label><input id="polClient" placeholder="Client name" /></div>
-          <div class="field"><label>Plan</label><input id="polPlan" placeholder="SupremeHealth / Education / Retirement" /></div>
-          <div class="field"><label>Frequency</label>
-            <select id="polFreq"><option value="FP">FP</option><option value="FYP_New">FYP_New</option><option value="FYP_Old">FYP_Old</option></select>
+          <div class="field"><label>Product</label>
+            <select id="polProduct" onchange="calcPreview()">
+              <option value="Privileged Life">Privileged Life</option>
+              <option value="Privileged Fast">Privileged Fast</option>
+              <option value="Privileged Protect">Privileged Protect</option>
+              <option value="Privileged Legacy">Privileged Legacy</option>
+              <option value="FD / Single Premium">FD / Single Premium</option>
+            </select>
           </div>
-          <div class="field"><label>Premium (LKR)</label><input id="polPremium" type="number" oninput="calcPreview()" placeholder="75000" /></div>
+          <div class="row-2">
+            <div class="field"><label>Pay Term (Yrs)</label><input id="polPayTerm" type="number" value="15" oninput="calcPreview()" /></div>
+            <div class="field"><label>Policy Term (Yrs)</label><input id="polTerm" type="number" value="20" oninput="calcPreview()" /></div>
+          </div>
+          <div class="row-2">
+            <div class="field"><label>Frequency</label><select id="polFreq"><option value="FP">FP</option><option value="FYP_New">FYP_New</option><option value="FYP_Old">FYP_Old</option></select></div>
+            <div class="field"><label>Premium (LKR)</label><input id="polPremium" type="number" oninput="calcPreview()" placeholder="75000" /></div>
+          </div>
           <div style="background:#eff6ff;padding:10px;border-radius:10px;margin-bottom:10px;font-weight:700;color:var(--blue);">
-            Live Commission Preview: <span id="polCommPreview">LKR 0</span>
+            Rate: <span id="polRatePreview">30.0%</span> • Live Commission: <span id="polCommPreview">LKR 0</span>
           </div>
-          <button class="btn btn-yellow" style="width:100%;" onclick="submitPolicy()">Save Policy & Update Sheets</button>
+          <button class="btn btn-yellow" style="width:100%;" onclick="submitPolicy()">Save Policy & Sync Sheets</button>
         </div>
       </div>
 
-      <!-- TAB 2: LEADS -->
+      <!-- TAB 2: LEADS (CALLED / QUOTED / PENDING) -->
       <div id="tab-leads" class="card hidden">
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <button class="pill on" onclick="setLeadFilter('ALL', this)">All</button>
+          <button class="pill on" onclick="setLeadFilter('ALL', this)">All Leads</button>
           <button class="pill off" onclick="setLeadFilter('CALLED', this)">Called</button>
-          <button class="pill off" onclick="setLeadFilter('QUOTED', this)">Quoted</button>
+          <button class="pill off" onclick="setLeadFilter('QUOTED', this)">Quotation Issued</button>
           <button class="pill off" onclick="setLeadFilter('PENDING', this)">Pending</button>
         </div>
         <div style="overflow-x:auto;">
           <table>
-            <thead><tr><th>Advisor</th><th>Client</th><th>Phone</th><th>Called</th><th>Quoted</th></tr></thead>
+            <thead><tr><th>Advisor</th><th>Client</th><th>Phone</th><th>Called</th><th>Quotation Issued</th></tr></thead>
             <tbody id="leadsTable"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- TAB 3: CALENDAR & LEADER BOOKING -->
-      <div id="tab-calendar" class="card hidden">
-        <div class="row-2" style="margin-bottom:14px;">
+      <!-- TAB 3: BOOKINGS & CALENDAR -->
+      <div id="tab-bookings" class="card hidden">
+        <div class="row-2">
           <div>
             <h3 style="margin-top:0;color:var(--blue);">Book Leader Support</h3>
             <div class="field"><label>Date</label><input id="bookDate" type="date" /></div>
@@ -199,35 +197,62 @@
             <button class="btn btn-primary" onclick="submitBooking()">Book Leader & Add Calendar Reminder</button>
           </div>
           <div>
-            <h3 style="margin-top:0;color:var(--blue);">Month Calendar View</h3>
+            <h3 style="margin-top:0;color:var(--blue);">Month Calendar</h3>
             <div id="monthCal" class="cal-grid"></div>
           </div>
         </div>
       </div>
 
-      <!-- TAB 4: ANNOUNCEMENTS -->
-      <div id="tab-announcements" class="card hidden">
+      <!-- TAB 4: NOTICES -->
+      <div id="tab-notices" class="card hidden">
         <h3 style="margin-top:0;color:var(--blue);">Leader Announcements</h3>
         <div id="noticeList"></div>
       </div>
 
-      <!-- TAB 5: LEADER CONTROL -->
+      <!-- TAB 5: LEADER & 25% ORC -->
       <div id="tab-leader" class="card hidden">
-        <h3 style="margin-top:0;color:var(--blue);">Block Date / Time Slot (Full Day or Slot)</h3>
-        <div class="row-2">
-          <div class="field"><label>Date</label><input id="blockDate" type="date" /></div>
-          <div class="field"><label>Mode</label>
-            <select id="blockMode"><option value="FULL">Full Day Block</option><option value="SLOT">Time Slot Block</option></select>
+        <div class="grid-4" style="margin-bottom:16px;">
+          <div class="card" style="background:#eff6ff;">
+            <div style="font-size:11px;font-weight:700;color:var(--blue);">LEADER PERSONAL COMM</div>
+            <div id="orcPersonal" class="kpi-val">LKR 0</div>
+          </div>
+          <div class="card" style="background:#fef9c3;">
+            <div style="font-size:11px;font-weight:700;color:#854d0e;">PRIVATE 25% ORC</div>
+            <div id="orc25" class="kpi-val" style="color:#854d0e;">LKR 0</div>
+          </div>
+          <div class="card" style="background:#f0fdf4;">
+            <div style="font-size:11px;font-weight:700;color:var(--green);">LEADER TOTAL EARNINGS</div>
+            <div id="orcTotal" class="kpi-val" style="color:var(--green);">LKR 0</div>
+          </div>
+          <div class="card">
+            <div style="font-size:11px;font-weight:700;color:var(--muted);">ADVISOR COMM POOL</div>
+            <div id="orcPool" class="kpi-val">LKR 0</div>
           </div>
         </div>
-        <div class="field"><label>Reason</label><input id="blockReason" placeholder="Branch meeting / Field visit" /></div>
-        <button class="btn btn-yellow" onclick="submitBlock()">Block Calendar</button>
 
-        <hr style="margin:18px 0;border:none;border-top:1px solid var(--border);" />
-        <h3 style="margin-top:0;color:var(--blue);">Post Team Information / Notice</h3>
-        <div class="field"><label>Title</label><input id="annTitle" placeholder="Target push / Campaign notice" /></div>
-        <div class="field"><label>Message</label><textarea id="annMsg" rows="3" placeholder="Write message for advisors..."></textarea></div>
-        <button class="btn btn-primary" onclick="submitAnnouncement()">Publish Notice</button>
+        <h3 style="color:var(--blue);">Team Advisors Live Monitor</h3>
+        <div style="overflow-x:auto;margin-bottom:16px;">
+          <table>
+            <thead><tr><th>Advisor</th><th>Role</th><th>Today L/F/Q</th><th>NOP</th><th>FP (LKR)</th><th>Commission</th></tr></thead>
+            <tbody id="teamTable"></tbody>
+          </table>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <h3 style="color:var(--blue);">Block Full Day / Slot</h3>
+            <div class="field"><label>Date</label><input id="blockDate" type="date" /></div>
+            <div class="field"><label>Mode</label><select id="blockMode"><option value="FULL">Full Day Block</option><option value="SLOT">Time Slot Block</option></select></div>
+            <div class="field"><label>Reason</label><input id="blockReason" placeholder="Meeting / Field block" /></div>
+            <button class="btn btn-yellow" onclick="submitBlock()">Block Calendar</button>
+          </div>
+          <div>
+            <h3 style="color:var(--blue);">Post Announcement</h3>
+            <div class="field"><label>Title</label><input id="annTitle" placeholder="Notice title" /></div>
+            <div class="field"><label>Message</label><textarea id="annMsg" rows="3" placeholder="Message for team..."></textarea></div>
+            <button class="btn btn-primary" onclick="submitAnnouncement()">Publish Notice</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -239,51 +264,28 @@
 
     (function setupManifest() {
       const manifest = {
-        name: "TRUE WIN APP",
-        short_name: "TRUE WIN",
-        start_url: ".",
-        display: "standalone",
-        background_color: "#0b3c91",
-        theme_color: "#0b3c91",
-        icons: [
-          { src: LOGO_URL, sizes: "192x192", type: "image/jpeg" },
-          { src: LOGO_URL, sizes: "512x512", type: "image/jpeg" }
-        ]
+        name: "TRUE WIN APP", short_name: "TRUE WIN", start_url: ".", display: "standalone",
+        background_color: "#0b3c91", theme_color: "#0b3c91",
+        icons: [{ src: LOGO_URL, sizes: "192x192", type: "image/jpeg" }, { src: LOGO_URL, sizes: "512x512", type: "image/jpeg" }]
       };
-      const blob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
-      document.getElementById("pwaManifest").href = URL.createObjectURL(blob);
+      document.getElementById("pwaManifest").href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/json" }));
     })();
 
     let session = null;
-    let state = { leads: [], bookings: [], announcements: [], standings: [] };
+    let state = { leads: [], bookings: [], announcements: [], rules: [], teamBreakdown: [], leaderSummary: null };
     let leadFilter = "ALL";
 
-    function escapeHtml(s) {
-      return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    }
-
-    function escapeJs(s) {
-      return String(s || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-    }
+    function escapeHtml(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
+    function escapeJs(s) { return String(s || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'"); }
 
     async function api(payload) {
-      const res = await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-      const text = await res.text();
-      try {
-        return JSON.parse(text);
-      } catch (e) {
-        throw new Error("Invalid API response. Check Apps Script deployment access.");
-      }
+      const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+      return JSON.parse(await res.text());
     }
 
     function showToast(msg, isErr) {
       const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.className = isErr ? "err" : "ok";
+      el.textContent = msg; el.className = isErr ? "err" : "ok";
       setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, 3500);
     }
 
@@ -291,31 +293,17 @@
       const advisorId = document.getElementById("loginId").value.trim();
       const pin = document.getElementById("loginPin").value.trim();
       const errEl = document.getElementById("loginErr");
-      const btn = document.getElementById("loginBtn");
       errEl.textContent = "";
-      if (!advisorId || !pin) { errEl.textContent = "Enter ID and PIN."; return; }
-      btn.disabled = true;
-      btn.textContent = "Signing in...";
       try {
         const res = await api({ action: "login", advisorId, pin });
         if (!res.success) { errEl.textContent = res.message || "Login failed"; return; }
         session = res.user;
         localStorage.setItem(SESSION_KEY, JSON.stringify(session));
         enterApp();
-      } catch (e) {
-        errEl.textContent = "Connection error: " + e.message;
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Sign In";
-      }
+      } catch (e) { errEl.textContent = e.message; }
     }
 
-    function logout() {
-      localStorage.removeItem(SESSION_KEY);
-      session = null;
-      document.getElementById("appView").classList.add("hidden");
-      document.getElementById("loginView").classList.remove("hidden");
-    }
+    function logout() { localStorage.removeItem(SESSION_KEY); session = null; document.getElementById("appView").classList.add("hidden"); document.getElementById("loginView").classList.remove("hidden"); }
 
     function enterApp() {
       document.getElementById("loginView").classList.add("hidden");
@@ -329,107 +317,94 @@
     async function refreshAll() {
       const sel = document.getElementById("leaderFilter");
       const selectedAdvisorId = session.isLeader ? (sel.value || "ALL") : session.advisorId;
-      try {
-        const res = await api({ action: "bootstrap", requesterId: session.advisorId, role: session.role, selectedAdvisorId });
-        if (!res.success) { showToast(res.message || "Sync failed", true); return; }
-        state = res;
+      const res = await api({ action: "bootstrap", requesterId: session.advisorId, role: session.role, selectedAdvisorId });
+      if (!res.success) { showToast(res.message || "Sync failed", true); return; }
+      state = res;
 
-        if (session.isLeader && sel.options.length <= 1) {
-          sel.innerHTML = '<option value="ALL">All Team Advisors</option>';
-          (res.advisors || []).forEach(a => {
-            const o = document.createElement("option");
-            o.value = a.id; o.textContent = `${a.name} (${a.id})`;
-            sel.appendChild(o);
-          });
-          sel.value = selectedAdvisorId;
-        }
-
-        const d = res.daily || { leads: 0, fna: 0, quotations: 0 };
-        setKpi("kpiLeads", "barLeads", d.leads, 5);
-        setKpi("kpiFna", "barFna", d.fna, 3);
-        setKpi("kpiQuotes", "barQuotes", d.quotations, 2);
-
-        const m = res.monthly || { nop: 0, fp: 0, commission: 0 };
-        document.getElementById("kpiMonthly").textContent = `${m.nop} NOP • LKR ${Number(m.fp).toLocaleString()}`;
-        document.getElementById("kpiComm").textContent = `Est. Comm: LKR ${Number(m.commission).toLocaleString()}`;
-
-        const banner = document.getElementById("motivationBanner");
-        if (m.nop < 3 || m.fp < 75000) {
-          banner.textContent = "⚡ Daily Push: Minimum target is 3 NOP & LKR 75,000 FP. Close a policy today to boost your commission & rank!";
-        } else {
-          banner.textContent = "🏆 Target Unlocked! Keep going for MDRT momentum and higher commission.";
-        }
-
-        renderLeads();
-        renderCalendar();
-        renderNotices();
-      } catch (e) {
-        showToast(e.message || "Sync error", true);
+      if (session.isLeader && sel.options.length <= 1) {
+        sel.innerHTML = '<option value="ALL">All Team Advisors</option>';
+        (res.advisors || []).forEach(a => { const o = document.createElement("option"); o.value = a.id; o.textContent = `${a.name} (${a.id})`; sel.appendChild(o); });
+        sel.value = selectedAdvisorId;
       }
-    }
 
-    function setKpi(txtId, barId, val, target) {
-      document.getElementById(txtId).textContent = `${val} / ${target}`;
-      document.getElementById(barId).style.width = Math.min(100, Math.round((val / target) * 100)) + "%";
+      const d = res.daily || { leads: 0, fna: 0, quotations: 0 };
+      document.getElementById("kpiDaily").textContent = `${d.leads}/5 • ${d.fna}/3 • ${d.quotations}/2`;
+      const pct = Math.min(100, Math.round(((Math.min(d.leads,5)/5 + Math.min(d.fna,3)/3 + Math.min(d.quotations,2)/2) / 3) * 100));
+      document.getElementById("barDaily").style.width = pct + "%";
+
+      const m = res.monthly || { nop: 0, fp: 0, commission: 0, allowance: 0 };
+      document.getElementById("kpiMonthly").textContent = `${m.nop} NOP • LKR ${Number(m.fp).toLocaleString()}`;
+      document.getElementById("kpiAllowance").textContent = `Allowance: LKR ${Number(m.allowance).toLocaleString()}`;
+      document.getElementById("kpiComm").textContent = `LKR ${Number(m.commission).toLocaleString()}`;
+
+      const leads = res.leads || [];
+      const called = leads.filter(l => l.called).length;
+      const quoted = leads.filter(l => l.quoted).length;
+      const pending = leads.filter(l => !l.called).length;
+      document.getElementById("kpiLeadsSplit").textContent = `${called} Called • ${quoted} Quoted`;
+      document.getElementById("kpiPending").textContent = `${pending} Pending`;
+
+      document.getElementById("motivationBanner").textContent = (m.nop < 3 || m.fp < 75000)
+        ? "⚡ Daily Push: Minimum target is 3 NOP & LKR 75,000 FP (unlocks LKR 15,000 allowance). Close a policy today!"
+        : "🏆 Prime Standard Unlocked! Keep going for higher rank & commission.";
+
+      calcPreview();
+      renderLeads();
+      renderCalendar();
+      renderNotices();
+      renderLeader();
     }
 
     function switchTab(name, btn) {
-      ["activity", "leads", "calendar", "announcements", "leader"].forEach(t => {
-        document.getElementById("tab-" + t).classList.toggle("hidden", t !== name);
-      });
+      ["dashboard", "leads", "bookings", "notices", "leader"].forEach(t => document.getElementById("tab-" + t).classList.toggle("hidden", t !== name));
       document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
+    }
+
+    function getClientRate() {
+      const prod = document.getElementById("polProduct").value;
+      const pay = Number(document.getElementById("polPayTerm").value || 10);
+      const pol = Number(document.getElementById("polTerm").value || 20);
+      const prem = Number(document.getElementById("polPremium").value || 0);
+      const rules = state.rules || [];
+      const match = rules.find(r => r.product === prod && pay >= r.payMin && pay <= r.payMax && pol >= r.polMin && pol <= r.polMax && prem >= r.premMin && prem <= r.premMax && r.year === 1);
+      if (match) return match.rate;
+      const fallbackMap = { "Privileged Life": 0.20, "Privileged Fast": 0.10, "Privileged Protect": 0.20, "Privileged Legacy": 0.18, "FD / Single Premium": 0.05 };
+      return fallbackMap[prod] || 0.20;
+    }
+
+    function calcPreview() {
+      const rate = getClientRate();
+      const prem = Number(document.getElementById("polPremium").value || 0);
+      document.getElementById("polRatePreview").textContent = (rate * 100).toFixed(1) + "%";
+      document.getElementById("polCommPreview").textContent = "LKR " + Math.round(prem * rate).toLocaleString();
     }
 
     async function submitActivity() {
       const clientName = document.getElementById("actClient").value.trim();
       if (!clientName) { showToast("Enter client name", true); return; }
       const res = await api({
-        action: "logActivity",
-        advisorId: session.advisorId,
-        type: document.getElementById("actType").value,
-        clientName,
+        action: "logActivity", advisorId: session.advisorId,
+        type: document.getElementById("actType").value, clientName,
         phone: document.getElementById("actPhone").value.trim(),
         location: document.getElementById("actLocation").value.trim(),
         notes: document.getElementById("actNotes").value.trim()
       });
-      if (res.success) {
-        document.getElementById("actClient").value = "";
-        document.getElementById("actPhone").value = "";
-        document.getElementById("actNotes").value = "";
-        showToast("Activity saved & synced!");
-        refreshAll();
-      } else {
-        showToast(res.message || "Failed", true);
-      }
-    }
-
-    function calcPreview() {
-      const p = Number(document.getElementById("polPremium").value || 0);
-      document.getElementById("polCommPreview").textContent = "LKR " + Math.round(p * 0.25).toLocaleString();
+      if (res.success) { showToast("Activity saved!"); refreshAll(); }
     }
 
     async function submitPolicy() {
       const clientName = document.getElementById("polClient").value.trim();
       const premium = Number(document.getElementById("polPremium").value || 0);
-      if (!clientName || premium <= 0) { showToast("Enter client name & premium", true); return; }
+      if (!clientName || premium <= 0) { showToast("Enter client & premium", true); return; }
       const res = await api({
-        action: "logPolicy",
-        advisorId: session.advisorId,
-        clientName,
-        plan: document.getElementById("polPlan").value.trim(),
-        freq: document.getElementById("polFreq").value,
-        premium
+        action: "logPolicy", advisorId: session.advisorId, clientName,
+        product: document.getElementById("polProduct").value,
+        payTerm: Number(document.getElementById("polPayTerm").value || 10),
+        policyTerm: Number(document.getElementById("polTerm").value || 20),
+        freq: document.getElementById("polFreq").value, premium
       });
-      if (res.success) {
-        document.getElementById("polClient").value = "";
-        document.getElementById("polPremium").value = "";
-        calcPreview();
-        showToast(`Policy saved! Commission: LKR ${Number(res.commission).toLocaleString()}`);
-        refreshAll();
-      } else {
-        showToast(res.message || "Failed", true);
-      }
+      if (res.success) { showToast(`Saved! Commission: LKR ${Number(res.commission).toLocaleString()}`); refreshAll(); }
     }
 
     function setLeadFilter(f, btn) {
@@ -444,7 +419,6 @@
       if (leadFilter === "CALLED") rows = rows.filter(r => r.called);
       if (leadFilter === "QUOTED") rows = rows.filter(r => r.quoted);
       if (leadFilter === "PENDING") rows = rows.filter(r => !r.called);
-
       document.getElementById("leadsTable").innerHTML = rows.map(r => `
         <tr>
           <td>${escapeHtml(r.advisorName || r.advisorId)}</td>
@@ -465,88 +439,69 @@
       const date = document.getElementById("bookDate").value;
       const slot = document.getElementById("bookSlot").value;
       const clientName = document.getElementById("bookClient").value.trim();
-      if (!date) { showToast("Select a date", true); return; }
       const res = await api({ action: "createBooking", date, slot, advisorId: session.advisorId, clientName });
       if (!res.success) { showToast(res.message, true); return; }
-
-      const dt = date.replace(/-/g, "");
-      const ics = [
-        "BEGIN:VCALENDAR", "VERSION:2.0", "BEGIN:VEVENT",
-        "SUMMARY:TRUE WIN Leader Support (" + (clientName || session.advisorId) + ")",
-        "DTSTART:" + dt + "T090000", "DESCRIPTION:Slot " + slot,
-        "END:VEVENT", "END:VCALENDAR"
-      ].join("\r\n");
+      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT","SUMMARY:TRUE WIN Leader Support (" + clientName + ")","DTSTART:" + date.replace(/-/g,"") + "T090000","DESCRIPTION:Slot " + slot,"END:VEVENT","END:VCALENDAR"].join("\r\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
-      a.download = "leader-booking.ics";
-      a.click();
-      showToast("Booked & calendar reminder downloaded!");
-      refreshAll();
+      a.download = "leader-booking.ics"; a.click();
+      showToast("Booked & reminder downloaded!"); refreshAll();
     }
 
     function renderCalendar() {
       const el = document.getElementById("monthCal");
       const now = new Date();
       const days = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
-      const prefix = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-`;
+      const prefix = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-`;
       let html = "";
       for (let d = 1; d <= days; d++) {
-        const ds = prefix + String(d).padStart(2, "0");
-        const dayBookings = (state.bookings || []).filter(b => b.date === ds);
-        const isBlocked = dayBookings.some(b => String(b.status).indexOf("BLOCKED") === 0);
-        const cls = isBlocked ? "cal-day blocked" : (dayBookings.length ? "cal-day booked" : "cal-day");
-        html += `<div class="${cls}"><strong>${d}</strong><div style="font-size:10px;margin-top:4px;">${isBlocked ? "BLOCKED" : (dayBookings.length ? dayBookings.length + " booked" : "")}</div></div>`;
+        const ds = prefix + String(d).padStart(2,"0");
+        const dayB = (state.bookings || []).filter(b => b.date === ds);
+        const blocked = dayB.some(b => String(b.status).indexOf("BLOCKED") === 0);
+        html += `<div class="cal-day ${blocked ? "blocked" : (dayB.length ? "booked" : "")}"><strong>${d}</strong><div style="font-size:10px;margin-top:4px;">${blocked ? "BLOCKED" : (dayB.length ? dayB.length + " booked" : "")}</div></div>`;
       }
       el.innerHTML = html;
     }
 
     function renderNotices() {
       document.getElementById("noticeList").innerHTML = (state.announcements || []).map(a => `
-        <div style="border-bottom:1px solid #e2e8f0;padding:10px 0;">
-          <strong>${escapeHtml(a.title)}</strong> <span style="font-size:11px;color:var(--muted);">(${escapeHtml(a.date)})</span>
-          <p style="margin:4px 0 0;font-size:13px;">${escapeHtml(a.message)}</p>
-        </div>
+        <div style="border-bottom:1px solid #e2e8f0;padding:10px 0;"><strong>${escapeHtml(a.title)}</strong> <span style="font-size:11px;color:var(--muted);">(${escapeHtml(a.date)})</span><p style="margin:4px 0 0;font-size:13px;">${escapeHtml(a.message)}</p></div>
       `).join("") || "No notices yet.";
     }
 
+    function renderLeader() {
+      if (!session || !session.isLeader || !state.leaderSummary) return;
+      const s = state.leaderSummary;
+      document.getElementById("orcPersonal").textContent = "LKR " + Number(s.leaderPersonalComm).toLocaleString();
+      document.getElementById("orc25").textContent = "LKR " + Number(s.orc25).toLocaleString();
+      document.getElementById("orcTotal").textContent = "LKR " + Number(s.leaderTotalEarnings).toLocaleString();
+      document.getElementById("orcPool").textContent = "LKR " + Number(s.advisorPoolComm).toLocaleString();
+
+      document.getElementById("teamTable").innerHTML = (state.teamBreakdown || []).map(t => `
+        <tr>
+          <td><strong>${escapeHtml(t.name)}</strong></td>
+          <td>${escapeHtml(t.role)}</td>
+          <td>${t.leadsToday}/${t.fnaToday}/${t.quotesToday}</td>
+          <td>${t.nop}</td>
+          <td>${Number(t.fp).toLocaleString()}</td>
+          <td><strong>LKR ${Number(t.commission).toLocaleString()}</strong></td>
+        </tr>
+      `).join("");
+    }
+
     async function submitBlock() {
-      const date = document.getElementById("blockDate").value;
-      if (!date) { showToast("Select a date", true); return; }
-      const res = await api({
-        action: "blockLeaderDate",
-        requesterId: session.advisorId,
-        role: session.role,
-        date,
-        fullDay: document.getElementById("blockMode").value === "FULL",
-        reason: document.getElementById("blockReason").value.trim()
-      });
-      showToast(res.success ? "Calendar blocked!" : res.message, !res.success);
-      refreshAll();
+      const res = await api({ action: "blockLeaderDate", requesterId: session.advisorId, role: session.role, date: document.getElementById("blockDate").value, fullDay: document.getElementById("blockMode").value === "FULL", reason: document.getElementById("blockReason").value.trim() });
+      showToast(res.success ? "Calendar blocked!" : res.message, !res.success); refreshAll();
     }
 
     async function submitAnnouncement() {
-      const title = document.getElementById("annTitle").value.trim();
-      const message = document.getElementById("annMsg").value.trim();
-      if (!title || !message) { showToast("Enter title & message", true); return; }
-      const res = await api({
-        action: "postAnnouncement",
-        requesterId: session.advisorId,
-        role: session.role,
-        title,
-        message
-      });
-      showToast(res.success ? "Notice published!" : res.message, !res.success);
-      refreshAll();
+      const res = await api({ action: "postAnnouncement", requesterId: session.advisorId, role: session.role, title: document.getElementById("annTitle").value.trim(), message: document.getElementById("annMsg").value.trim() });
+      showToast(res.success ? "Notice published!" : res.message, !res.success); refreshAll();
     }
 
     (function init() {
       const saved = localStorage.getItem(SESSION_KEY);
-      if (saved) {
-        try {
-          session = JSON.parse(saved);
-          if (session && session.advisorId) enterApp();
-        } catch (e) {}
-      }
+      if (saved) { try { session = JSON.parse(saved); if (session && session.advisorId) enterApp(); } catch (e) {} }
     })();
   </script>
 </body>
